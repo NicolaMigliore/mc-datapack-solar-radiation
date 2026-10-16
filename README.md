@@ -34,9 +34,18 @@ Need to go outside? The you may want to dress for the occasion. You can craft ha
 ![Crafting hazmat suit](/assets/screenshots/01-hazmat-suit-craft.png)
 
 ### Decontamination potions
-To quickly clear radiation poisoning you will need to brew decontamination potions. This will let you clear all radiations from players and mobs.
+Use a normal brewing stand, fueled with blaze powder, to prepare a radiation cure:
 
-![Decontamination kit](/assets/screenshots/03-decont-kit.png)
+| Step | Input | Ingredient | Result |
+|---|---|---|---|
+| 1 | Water Bottle | Fermented Spider Eye | Potion of Weakness |
+| 2 | Potion of Weakness | Raw Copper | Unstable Copper Solution |
+| 3 | Unstable Copper Solution | Bone Meal | Potion of Decontamination |
+| 4 (optional) | Potion of Decontamination | Gunpowder | Splash Potion of Decontamination |
+
+Brew up to three bottles at a time. Drinking the orange intermediate adds **30 radiation per bottle**, capped at 180, and causes five seconds of nausea. Stabilize it with bone meal before drinking. Drink the finished green potion to treat yourself, or use its splash version to treat players and mobs. The cure clears current contamination; existing symptoms take time to fade, and sunlight can contaminate you again.
+
+Decontamination powder and custom cauldron kits have been retired. Their old items and placed assemblies are no longer functional. Old item textures are retained for existing saves. Newly generated copies of *Decontamination for Dummies* explain the new brewing process; get a fresh guide with `/loot give @s loot sr:books/decont_for_dummies`.
 
 ### Advancements
 Custom advancements will guide players through the new mechanics as well as offer some end goals.
@@ -53,15 +62,15 @@ Custom advancements will guide players through the new mechanics as well as offe
 2. Put `dist/solar-radiation-resourcepack_mc_26.3.zip` in Minecraft's `resourcepacks` folder and enable it, replacing the previous resource pack.
 3. Open the world in Minecraft Java 26.3, or run `/reload` if it is already open. When upgrading an existing world, make a backup first.
 
-The migration updates pack metadata, the Overworld clock query, loot functions and predicates, recipe advancements, book navigation, and the decontamination kit's block states. It retains the existing radiation thresholds, crafting ingredients, and four-player limit. This version uses data pack format 121.0 and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3).
+This version uses native brewing recipes, data pack format 121.0, and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3). Radiation thresholds, hazmat crafting ingredients, and the four-player limit are unchanged.
 
 ## Developer validation (optional)
-With Python 3 and Java 25 installed, download the official Java 26.3 server JAR and run:
+With Python 3 and a Java 25 JDK installed, download the official Java 26.3 server JAR and run:
 
 ```text
 python scripts/validate.py --server-jar /path/to/server.jar
 ```
 
-The script checks JSON, function references, and internal resource-pack references, then runs Minecraft's GameTest server in a new temporary directory. It loads the complete datapack and checks installation, day/night detection, generated items, armor durability and breakage, ingredient consumption, the luck predicate, and kit rendering and refresh. Logs and the test world stay in that temporary directory.
+The script checks JSON, function references, and internal resource-pack references, then runs Minecraft's GameTest server in a new temporary directory. It loads the complete datapack and checks installation, day/night detection, generated items, armor durability and breakage, and curing detection. Actual brewing stands run all four brewing steps with three bottles, checking ingredient consumption and rejecting skipped steps and renamed substitutes. A small Java test launcher also exercises drinking the intermediate, drinking the cure, and applying the splash cure to a player and a contaminated mob. Brewing fuel is accelerated only in the test world. Logs and the test world stay in that temporary directory.
 
-In-game checks still needed: join and reconnect with the companion resource pack enabled, inspect item and armor textures and book links, craft the hazmat suit, test exposed versus sheltered radiation, place and brew with a decontamination kit, splash players and mobs with a decontamination potion, and repeat `/reload` with multiple players and placed kits.
+In-game checks still needed: join and reconnect with the companion resource pack enabled, inspect item and armor textures and book links, craft the hazmat suit, test exposed versus sheltered radiation, drink and splash the finished cure, check the brewing advancements, and repeat `/reload` with multiple players and active brewing stands.

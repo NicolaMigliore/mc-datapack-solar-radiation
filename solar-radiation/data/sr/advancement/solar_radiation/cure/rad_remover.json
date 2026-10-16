@@ -1,48 +1,60 @@
 {
-    "display": {
-      "icon": {
-        "id": "minecraft:splash_potion",
-        "components": {
+  "display": {
+    "icon": {
+      "id": "minecraft:potion",
+      "components": {
         "minecraft:potion_contents": {
-          "custom_color": 760906
-        }
-      }
-      },
-      "title": "Rad remover",
-      "description": "Craft a Decontamination Potion"
-    },
-    "criteria": {
-      "decont_potion": {
-        "trigger": "minecraft:inventory_changed",
-        "conditions": {
-          "items": [
+          "custom_color": 760906,
+          "custom_effects": [
             {
-              "items": [
-                "minecraft:splash_potion"
-              ],
-              "components": {
-                "potion_contents": {
-                  "custom_color": 760906,
-                  "custom_effects": [
-                    {
-                      "id": "minecraft:luck",
-                      "amplifier": 0,
-                      "duration": 40
-                    }
-                  ]
-                }
-              }
+              "id": "minecraft:luck",
+              "amplifier": 0,
+              "duration": 40
             }
           ]
         }
       }
     },
-    "parent":"sr:solar_radiation/cure/powder_my_nose",
-    "requirements": [
-      ["decont_potion"]
-    ],
-    "rewards": {
-        "experience": 50
+    "title": "Rad remover",
+    "description": "Stabilize a Potion of Decontamination"
+  },
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:potion",
+              "minecraft:splash_potion"
+            ],
+            "predicates": {
+              "minecraft:potion_contents": {
+                "effects": {
+                  "contains": [
+                    {
+                      "minecraft:luck": {
+                        "amplifier": 0,
+                        "duration": 40
+                      }
+                    }
+                  ],
+                  "size": 1
+                }
+              }
+            }
+          }
+        ]
+      }
     }
+  },
+  "parent": "sr:solar_radiation/cure/powder_my_nose",
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
   }
-  
+}

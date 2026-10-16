@@ -23,4 +23,6 @@ execute unless score $sr_installed sr_boolean matches 1 run function sr:install
 
 # Stop loop
 schedule clear sr:main_loop
+# Stop the old cauldron animation schedule when upgrading an existing world.
+schedule clear sr:scripts/animations/animation_main_loop
 schedule function sr:init 1s

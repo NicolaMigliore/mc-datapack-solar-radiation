@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "effects": {
+        "contains": [
+          {
+            "minecraft:luck": {
+              "amplifier": 0,
+              "duration": 40
+            }
+          }
+        ],
+        "size": 1
+      }
+    }
+  },
+  "reagent": {
+    "item": "minecraft:gunpowder"
+  },
+  "output": {
+    "id": "minecraft:splash_potion",
+    "components": {
+      "minecraft:custom_name": {
+        "text": "Splash Potion of Decontamination",
+        "italic": false,
+        "color": "aqua"
+      },
+      "minecraft:custom_data": {
+        "sr:decontamination_potion": true
+      },
+      "minecraft:lore": [
+        {
+          "text": "Throw to clear radiation contamination.",
+          "italic": false,
+          "color": "gray"
+        },
+        {
+          "text": "Existing symptoms take time to fade.",
+          "italic": false,
+          "color": "gray"
+        }
+      ],
+      "minecraft:potion_contents": {
+        "custom_color": 760906,
+        "custom_effects": [
+          {
+            "id": "minecraft:luck",
+            "amplifier": 0,
+            "duration": 40
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:weakness"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:raw_copper"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:custom_name": {
+        "text": "Unstable Copper Solution",
+        "italic": false,
+        "color": "#cd7f32"
+      },
+      "minecraft:custom_data": {
+        "sr:unstable_copper_solution": true
+      },
+      "minecraft:lore": [
+        {
+          "text": "Drinking adds 30 radiation and causes nausea.",
+          "italic": false,
+          "color": "gray"
+        },
+        {
+          "text": "Brew with bone meal to stabilize.",
+          "italic": false,
+          "color": "gray"
+        }
+      ],
+      "minecraft:potion_contents": {
+        "custom_color": 13467442,
+        "custom_effects": [
+          {
+            "id": "minecraft:nausea",
+            "amplifier": 0,
+            "duration": 100
+          }
+        ]
+      }
+    }
+  }
+}

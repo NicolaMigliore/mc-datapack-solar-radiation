@@ -18,6 +18,7 @@ scoreboard objectives remove sr_found_cover
 scoreboard objectives remove sr_damage_equipment
 scoreboard objectives remove sr_damage_levels
 scoreboard objectives remove sr_cur_cover_thickness
+# Remove legacy custom-brewing objectives if this world used an older release.
 scoreboard objectives remove sr_item_stacks
 scoreboard objectives remove sr_decont_kit_lvl
 scoreboard objectives remove sr_decont_has_powder

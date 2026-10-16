@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "Unstable Copper Solution",
+                "italic": false,
+                "color": "#cd7f32"
+              },
+              "minecraft:custom_data": {
+                "sr:unstable_copper_solution": true
+              },
+              "minecraft:lore": [
+                {
+                  "text": "Drinking adds 30 radiation and causes nausea.",
+                  "italic": false,
+                  "color": "gray"
+                },
+                {
+                  "text": "Brew with bone meal to stabilize.",
+                  "italic": false,
+                  "color": "gray"
+                }
+              ],
+              "minecraft:potion_contents": {
+                "custom_color": 13467442,
+                "custom_effects": [
+                  {
+                    "id": "minecraft:nausea",
+                    "amplifier": 0,
+                    "duration": 100
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

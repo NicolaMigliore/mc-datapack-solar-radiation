@@ -18,21 +18,17 @@ loot replace block 0 100 0 container.0 loot sr:books/intro_book
 execute unless items block 0 100 0 container.0 minecraft:written_book[minecraft:item_model="sr:sr_book"] run say SR_VALIDATION_FAIL: intro book
 loot replace block 0 100 0 container.0 loot sr:books/decont_for_dummies
 execute unless items block 0 100 0 container.0 minecraft:written_book[minecraft:item_model="sr:sr_book"] run say SR_VALIDATION_FAIL: brewing book
-loot replace block 0 100 0 container.0 loot sr:decont_kit
-execute unless items block 0 100 0 container.0 minecraft:item_frame[minecraft:item_model="sr:decontamination_kit"] run say SR_VALIDATION_FAIL: decontamination kit
+loot replace block 0 100 0 container.0 loot sr:unstable_copper_solution
+execute unless items block 0 100 0 container.0 minecraft:potion[minecraft:potion_contents={custom_color:13467442,custom_effects:[{id:"minecraft:nausea",amplifier:0,duration:100}]}] run say SR_VALIDATION_FAIL: intermediate loot
+loot replace block 0 100 0 container.0 loot sr:decont_drinkable
+execute unless items block 0 100 0 container.0 minecraft:potion[minecraft:potion_contents={custom_color:760906,custom_effects:[{id:"minecraft:luck",amplifier:0,duration:40}]}] run say SR_VALIDATION_FAIL: drinkable loot
 loot replace block 0 100 0 container.0 loot sr:decont_potion
 execute unless items block 0 100 0 container.0 minecraft:splash_potion[minecraft:potion_contents={custom_color:760906,custom_effects:[{id:"minecraft:luck",amplifier:0,duration:40}]}] run say SR_VALIDATION_FAIL: decontamination potion
-loot replace block 0 100 0 container.0 loot sr:glass_bottle
-execute unless items block 0 100 0 container.0 minecraft:glass_bottle run say SR_VALIDATION_FAIL: glass bottle
 loot replace block 0 100 0 container.0 loot sr:custom_armor/hazmat_helmet
 execute unless items block 0 100 0 container.0 minecraft:chainmail_helmet run say SR_VALIDATION_FAIL: helmet loot
 
 # A living entity supplies the same item-modifier context as a player.
 summon minecraft:armor_stand 0 100 2 {Tags:["sr_validation"],NoGravity:1b}
-item replace entity @e[tag=sr_validation,limit=1] weapon.mainhand with minecraft:glass_bottle 2
-execute as @e[tag=sr_validation,limit=1] run item modify entity @s weapon.mainhand sr:reduce_stack_count
-execute unless items entity @e[tag=sr_validation,limit=1] weapon.mainhand minecraft:glass_bottle[count=1] run say SR_VALIDATION_FAIL: ingredient consumption
-
 # Test both durability loss and breaking for all four hazmat pieces.
 function sr_validation:armor
 
@@ -41,6 +37,6 @@ execute as @e[tag=sr_validation,limit=1] if predicate sr:effect/luck run say SR_
 effect give @e[tag=sr_validation,limit=1] minecraft:luck 10 0
 execute as @e[tag=sr_validation,limit=1] unless predicate sr:effect/luck run say SR_VALIDATION_FAIL: luck predicate
 
-# Test all four kit render states, including the renamed iron-chain block.
-function sr_validation:render
+# Brew the four-step chain using actual brewing stand ticks.
+function sr_validation:brewing_start
 

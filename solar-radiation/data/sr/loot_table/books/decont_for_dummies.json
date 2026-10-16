@@ -17,44 +17,25 @@
                   "pages": [
                     [
                       {
-                        "text": " \n  "
-                      },
-                      {
-                        "text": "Decontamination\n  for Dummies",
+                        "text": "Decontamination\nfor Dummies\n\n",
                         "bold": true,
                         "color": "gold"
                       },
                       {
-                        "text": "\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": " How to brew potions\n and cure radiations",
-                        "italic": true,
-                        "color": "dark_gray"
-                      },
-                      {
-                        "text": "\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "   By Elfamir",
-                        "italic": true,
+                        "text": "A survivor's guide\nto brewing the cure in four steps.\n\nBy Elfamir",
+                        "bold": false,
                         "color": "dark_gray"
                       }
                     ],
                     [
                       {
-                        "text": "INDEX",
+                        "text": "CONTENTS\n\n",
                         "bold": true,
                         "color": "gold"
                       },
                       {
-                        "text": "\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "1. Intro",
+                        "text": "Supplies",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
@@ -63,10 +44,26 @@
                         }
                       },
                       {
-                        "text": "\n"
+                        "text": "\n",
+                        "bold": false
                       },
                       {
-                        "text": "2. Decont. Powder",
+                        "text": "1. Weakness",
+                        "bold": false,
+                        "underlined": true,
+                        "color": "dark_gray",
+                        "click_event": {
+                          "action": "change_page",
+                          "page": 4
+                        }
+                      },
+                      {
+                        "text": "\n",
+                        "bold": false
+                      },
+                      {
+                        "text": "2. Copper solution",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
@@ -75,22 +72,12 @@
                         }
                       },
                       {
-                        "text": "\n "
+                        "text": "\n",
+                        "bold": false
                       },
                       {
-                        "text": "2.1. Delightful details of decont. powder",
-                        "underlined": true,
-                        "color": "dark_gray",
-                        "click_event": {
-                          "action": "change_page",
-                          "page": 5
-                        }
-                      },
-                      {
-                        "text": "\n "
-                      },
-                      {
-                        "text": "2.2. How to prepare the powder",
+                        "text": "Do not drink!",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
@@ -99,10 +86,26 @@
                         }
                       },
                       {
-                        "text": "\n"
+                        "text": "\n",
+                        "bold": false
                       },
                       {
-                        "text": "3. Decont. Kit",
+                        "text": "3. Stabilization",
+                        "bold": false,
+                        "underlined": true,
+                        "color": "dark_gray",
+                        "click_event": {
+                          "action": "change_page",
+                          "page": 7
+                        }
+                      },
+                      {
+                        "text": "\n",
+                        "bold": false
+                      },
+                      {
+                        "text": "4. Splash potion",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
@@ -111,22 +114,12 @@
                         }
                       },
                       {
-                        "text": "\n "
+                        "text": "\n",
+                        "bold": false
                       },
                       {
-                        "text": "3.1. Getting kitted out",
-                        "underlined": true,
-                        "color": "dark_gray",
-                        "click_event": {
-                          "action": "change_page",
-                          "page": 8
-                        }
-                      },
-                      {
-                        "text": "\n "
-                      },
-                      {
-                        "text": "3.2. Kit placement",
+                        "text": "Using the cure",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
@@ -135,10 +128,12 @@
                         }
                       },
                       {
-                        "text": "\n"
+                        "text": "\n",
+                        "bold": false
                       },
                       {
-                        "text": "4. Decont. Potion",
+                        "text": "Staying safe",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
@@ -147,178 +142,130 @@
                         }
                       },
                       {
-                        "text": "\n "
+                        "text": "\n",
+                        "bold": false
                       },
                       {
-                        "text": "4.1. Brewing the cure",
+                        "text": "Quick reference",
+                        "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
-                          "page": 10
+                          "page": 11
                         }
                       },
                       {
-                        "text": "\n "
-                      },
-                      {
-                        "text": "4.2. Using the potion",
-                        "underlined": true,
-                        "color": "dark_gray",
-                        "click_event": {
-                          "action": "change_page",
-                          "page": 12
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "text": "Intro",
-                        "bold": true,
-                        "color": "gold"
-                      },
-                      {
-                        "text": "\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Decontamination potions are a vital aid for surviving the apocalypse, so you better learn how to get your hands on some and how to use them.\n\nDecont. potions will clear a creature's current radiation level, preventing the",
-                        "color": "dark_gray",
-                        "bold": false
-                      }
-                    ],
-                    [
-                      {
-                        "text": "radiation from spreading, but will not remove any side effects of the radiation poisoning.\nWant to know how to brew your first batch of decont. potions?\n\nYou are in luck, this simple book will guide you through this multi-step process.",
-                        "color": "dark_gray"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "Decont. Powder",
-                        "bold": true,
-                        "color": "gold"
-                      },
-                      {
-                        "text": "\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Delightful details of decont. powder",
-                        "bold": true,
-                        "italic": true,
-                        "color": "dark_gray"
-                      },
-                      {
-                        "text": "\nDecont. powder is the main ingredient in decont. potions.\nTo survive the wasteland, you are going to need a way to decontaminate radiation.\nThis all starts with decont. powder!",
-                        "color": "dark_gray",
-                        "bold": false
-                      }
-                    ],
-                    [
-                      {
-                        "text": "How to prepare the power",
-                        "bold": true,
-                        "italic": true,
-                        "color": "dark_gray"
-                      },
-                      {
                         "text": "\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "To prepare some of this miracle powder, you will need a cauldron of water, then drop in the cauldron a piece of raw copper and a spider eye.\n\nYes, a spider eye, it is well documented that these little squishy",
-                        "color": "dark_gray",
                         "bold": false
                       }
                     ],
                     [
                       {
-                        "text": "spheres have many curative properties. While copper is a great conductor for radiation dispersion.\n\nChuck these two ingredient in a cauldron of water and your decontamination powder will be ready in no time.",
-                        "color": "dark_gray"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "Decont. Kit",
-                        "color": "gold"
-                      },
-                      {
-                        "text": "\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Getting kitted out",
-                        "bold": true,
-                        "italic": true,
-                        "color": "dark_gray"
-                      },
-                      {
-                        "text": "\nTo brew decontamination potions, you will need a new workstation, the Decontamination Kit.\n\nDecont. kits can be crafted by placing a cauldron on top of a campfire in the crafting grid.",
-                        "color": "dark_gray",
-                        "bold": false
-                      }
-                    ],
-                    [
-                      {
-                        "text": "Kit placement",
-                        "bold": true,
-                        "italic": true,
-                        "color": "dark_gray"
-                      },
-                      {
-                        "text": "\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Once you have your decontamination kit, you can place it and start using it.\n\nBeing a cauldron over a fire, it is advisable to place the kit on the top of a solid block.",
-                        "color": "dark_gray",
-                        "bold": false
-                      }
-                    ],
-                    [
-                      {
-                        "text": "Decont. Potion",
+                        "text": "Supplies\n\n",
                         "bold": true,
                         "color": "gold"
                       },
                       {
-                        "text": "\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Brewing the cure",
-                        "bold": true,
-                        "italic": true,
-                        "color": "dark_gray"
-                      },
-                      {
-                        "text": "\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Decontamination potions will help you clean radiation from yourself and your furry friends. To brew a fresh batch of potions simply interact with a decontamination kit placing a decont. powder and a bottle of water.",
-                        "color": "dark_gray",
-                        "bold": false
-                      }
-                    ],
-                    [
-                      {
-                        "text": "Then using empty bottles, you may interact with the decont. kit again and retrieve up to 3 decontamination potions.",
+                        "text": "For one batch:\n\n1 fermented eye\n1 raw copper\n1 bone meal\n\nOptional:\ngunpowder.",
+                        "bold": false,
                         "color": "dark_gray"
                       }
                     ],
                     [
                       {
-                        "text": "Using the Potion",
+                        "text": "1. Weakness\n\n",
                         "bold": true,
-                        "italic": true,
-                        "color": "dark_gray"
+                        "color": "gold"
                       },
                       {
-                        "text": "\nTo use the potions, simply throw them at the feet of the radiated creature. Decont. potions will clear all radiation from the creature, however, any side effects of the radiation poisoning will remain, so you may want to plan accordingly.",
-                        "color": "dark_gray",
-                        "bold": false
+                        "text": "Water Bottle\n+ Fermented Spider\nEye\n= Potion of\nWeakness",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "2. Copper\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Potion of Weakness\n+ Raw Copper\n= Unstable Copper\nSolution\n\nAdd raw copper in and let it brew.\n\nYou are not done yet.",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "DO NOT DRINK!\n\n",
+                        "bold": true,
+                        "color": "dark_red"
+                      },
+                      {
+                        "text": "unstable solutions are known to cause more harm than good.\n\n Severe nausea has been reported in the past.\n\n\nAdd bone meal\nbefore drinking.",
+                        "bold": false,
+                        "color": "dark_red"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "3. Stabilize\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Unstable Copper\nSolution\n+ Bone Meal\n= Potion of\nDecontamination\n\nAdd bone meal and watch it bubble.\n\nGreen means ready!",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "4. Splash\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Potion of\nDecontamination\n+ Gunpowder\n= Splash Potion of\nDecontamination\n\nOptional: add\ngunpowder to make a\nthrowable cure.\n\nFor players and\nanimals.",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Using the cure\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Drink the green\ncure to clear your\nradiation.\n\nSplash the cure at\na creature's feet\nto treat it.\n\nSymptoms can take\ntime to fade.",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Staying safe\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Find shelter before\ntreatment. Sunlight\ncan contaminate you\nagain.\n\nAn intact hazmat\nsuit protects you\noutside.\n\nNever drink the\nunstable solution.",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Quick reference\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Water + fermented\neye = Weakness\n\nWeakness + raw\ncopper = Unstable\n\nUnstable + bone\nmeal\n= Decontamination\n\nCure + gunpowder\n= Splash cure",
+                        "bold": false,
+                        "color": "dark_gray"
                       }
                     ]
                   ]

@@ -1,34 +1,18 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:item_frame",
-      "components": {
-        "minecraft:custom_model_data": {
-          "floats": [
-            1918010
-          ]
-        }
-      }
+      "id": "minecraft:brewing_stand"
     },
     "title": "Potion preparations",
-    "description": "Craft a Decontamination Kit"
+    "description": "Obtain a brewing stand"
   },
   "criteria": {
-    "decont_kit": {
+    "requirement": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:item_frame"
-            ],
-            "components": {
-              "minecraft:custom_model_data": {
-                "floats": [
-                  1918010
-                ]
-              }
-            }
+            "items": "minecraft:brewing_stand"
           }
         ]
       }
@@ -37,7 +21,7 @@
   "parent": "sr:solar_radiation/cure/got_rads",
   "requirements": [
     [
-      "decont_kit"
+      "requirement"
     ]
   ],
   "rewards": {

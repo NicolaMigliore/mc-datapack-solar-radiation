@@ -6,37 +6,42 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:splash_potion"
-        }
-      ],
-      "modifier": [
-        {
-          "entity": "this",
-          "name": "Splash Potion of Decontamination",
-          "type": "minecraft:set_name"
-        },
-        {
-          "components": {
-            "minecraft:item_name": [
-              {
-                "text": "Splash Potion of Decontamination"
-              }
-            ],
-            "minecraft:lore": [
-              "Use to cure Radiation poisoning"
-            ],
-            "potion_contents": {
-              "custom_color": 760906,
-              "custom_effects": [
+          "name": "minecraft:splash_potion",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "Splash Potion of Decontamination",
+                "italic": false,
+                "color": "aqua"
+              },
+              "minecraft:custom_data": {
+                "sr:decontamination_potion": true
+              },
+              "minecraft:lore": [
                 {
-                  "id": "minecraft:luck",
-                  "amplifier": 0,
-                  "duration": 40
+                  "text": "Throw to clear radiation contamination.",
+                  "italic": false,
+                  "color": "gray"
+                },
+                {
+                  "text": "Existing symptoms take time to fade.",
+                  "italic": false,
+                  "color": "gray"
                 }
-              ]
+              ],
+              "minecraft:potion_contents": {
+                "custom_color": 760906,
+                "custom_effects": [
+                  {
+                    "id": "minecraft:luck",
+                    "amplifier": 0,
+                    "duration": 40
+                  }
+                ]
+              }
             }
-          },
-          "type": "minecraft:set_components"
+          }
         }
       ]
     }
