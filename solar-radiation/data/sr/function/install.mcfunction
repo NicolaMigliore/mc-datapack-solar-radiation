@@ -32,6 +32,7 @@ scoreboard objectives add sr_cur_cover_thickness dummy
 
 # Set Constants
 scoreboard players set $_end_of_day sr_int 12000
+# Exclusive vanilla Overworld build ceiling: -64 + 384 = 320 (26.3).
 scoreboard players set $_sr_world_height sr_int 320
 scoreboard players set $_min_shelter sr_int 3
 scoreboard players set $_sr_rad_level_1 sr_int 10

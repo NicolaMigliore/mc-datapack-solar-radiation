@@ -15,11 +15,13 @@
 # Also handle deaths before this loop, regardless of tick/schedule ordering.
 function sr:scripts/radiation/handle_deaths
 
-# Start exposure check loop and manage tag "not_covered"
-execute as @a[tag=!sr_dead] if score $is_day sr_boolean matches 1 run function sr:scripts/exposure_handler
+# Sunlight exposure exists only in the Overworld. Clear stale state after travel.
+execute as @a at @s unless dimension minecraft:overworld run tag @s remove not_covered
+execute as @a at @s unless dimension minecraft:overworld run tag @s remove sr_is_radiated
+execute as @a[tag=!sr_dead] at @s if dimension minecraft:overworld if score $is_day sr_boolean matches 1 run function sr:scripts/exposure_handler
 
 # Check for players equipment
-execute as @a[tag=!sr_dead,tag=not_covered] run function sr:scripts/equipment_handler
+execute as @a[tag=!sr_dead,tag=not_covered] at @s if dimension minecraft:overworld run function sr:scripts/equipment_handler
 
 #Update radiation exposure status
 execute as @a[tag=!sr_dead,tag=not_covered,tag=!sr_has_equipment] if score $is_day sr_boolean matches 1 run tag @s add sr_is_radiated
@@ -40,7 +42,7 @@ function sr:scripts/rad_transfer/rad_transfer_main
 function sr:scripts/rad_decont/rad_decont_main
 
 # Check Advancements
-execute as @a[tag=!sr_dead,advancements={sr:solar_radiation/take_cover=false},tag=!not_covered] if score $is_day sr_boolean matches 1 run advancement grant @s only sr:solar_radiation/take_cover
+execute as @a[tag=!sr_dead,advancements={sr:solar_radiation/take_cover=false},tag=!not_covered] at @s if dimension minecraft:overworld if score $is_day sr_boolean matches 1 run advancement grant @s only sr:solar_radiation/take_cover
 execute as @a[tag=!sr_dead,advancements={sr:solar_radiation/days/radiation_rookie=false}] if score @s sr_days_survived matches 5 run advancement grant @s only sr:solar_radiation/days/radiation_rookie
 execute as @a[tag=!sr_dead,advancements={sr:solar_radiation/days/scavenger=false}] if score @s sr_days_survived matches 20 run advancement grant @s only sr:solar_radiation/days/scavenger
 execute as @a[tag=!sr_dead,advancements={sr:solar_radiation/days/radiation_tamer=false}] if score @s sr_days_survived matches 50 run advancement grant @s only sr:solar_radiation/days/radiation_tamer

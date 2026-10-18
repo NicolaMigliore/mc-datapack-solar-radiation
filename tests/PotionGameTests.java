@@ -56,6 +56,12 @@ public class PotionGameTests {
             register.accept(
                 ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:decontamination_trades")),
                 PotionGameTests::decontaminationTrades);
+            register.accept(
+                ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:exposure")),
+                PotionGameTests::exposure);
+            register.accept(
+                ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:radiation_dimensions")),
+                PotionGameTests::radiationDimensions);
         });
         net.minecraft.gametest.Main.main(args);
     }
@@ -409,6 +415,135 @@ public class PotionGameTests {
             score.set(0);
             test.succeed();
         });
+    }
+
+    private static void radiationDimensions(GameTestHelper test) {
+        var overworld = test.getLevel();
+        var server = overworld.getServer();
+        var player = connectRadbarPlayer(test,
+            new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "sr-dimensions"));
+        var source = server.createCommandSourceStack();
+        var radiation = overworld.getScoreboard().getOrCreatePlayerScore(player,
+            overworld.getScoreboard().getObjective("sr_rad_levels"));
+        try {
+            for (var dimension : List.of(net.minecraft.world.level.Level.NETHER, net.minecraft.world.level.Level.END)) {
+                var destination = server.getLevel(dimension);
+                test.assertTrue(destination != null, "Load the Nether and End for dimension regression checks");
+                player.teleportTo(destination, 8.5, 100, 8.5, java.util.Set.of(), 0, 0, false);
+                var playerSource = source.withEntity(player).withLevel(destination);
+                // Simulate travelling from sunlight with stale exposure state and a full suit.
+                player.addTag("not_covered");
+                player.addTag("sr_is_radiated");
+                radiation.set(0);
+                server.getCommands().performPrefixedCommand(playerSource,
+                    "function sr:scripts/exposure_handler");
+                test.assertFalse(player.entityTags().contains("not_covered"),
+                    "Direct exposure checks must ignore non-Overworld dimensions");
+                String[] parts = {"helmet", "chestplate", "leggings", "boots"};
+                EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+                for (int i = 0; i < parts.length; i++) {
+                    String slot = switch (slots[i]) {
+                        case HEAD -> "head";
+                        case CHEST -> "chest";
+                        case LEGS -> "legs";
+                        default -> "feet";
+                    };
+                    server.getCommands().performPrefixedCommand(playerSource,
+                        "loot replace entity @s armor." + slot + " loot sr:custom_armor/hazmat_" + parts[i]);
+                }
+                player.addTag("not_covered");
+                server.getCommands().performPrefixedCommand(source, "scoreboard players set $is_day sr_boolean 1");
+                server.getCommands().performPrefixedCommand(source, "function sr:main_loop");
+                test.assertValueEqual(radiation.get(), 0, "A clean player must gain no sunlight radiation outside the Overworld");
+                test.assertFalse(player.entityTags().contains("not_covered") || player.entityTags().contains("sr_is_radiated"),
+                    "Dimension travel must clear stale sunlight exposure flags");
+                for (var slot : slots) {
+                    test.assertValueEqual(player.getItemBySlot(slot).getDamageValue(), 0,
+                        "Sunlight must not damage hazmat armor outside the Overworld");
+                    player.setItemSlot(slot, ItemStack.EMPTY);
+                }
+                radiation.set(80);
+                player.addTag("sr_is_radiated");
+                player.addTag("not_covered");
+                server.getCommands().performPrefixedCommand(source, "function sr:main_loop");
+                test.assertValueEqual(radiation.get(), 79, "Carried contamination must recover normally in other dimensions");
+                test.assertTrue(player.hasEffect(MobEffects.SLOWNESS), "Carried contamination must still cause symptoms");
+                test.assertTrue(player.getPostEffects().contains(Identifier.parse("sr:radiation_3")),
+                    "Carried contamination must retain its screen haze");
+                test.assertTrue(server.getCustomBossEvents().get(radiationBarId(player)).isVisible(),
+                    "The radiation bar must remain visible for carried contamination");
+                player.removeAllEffects();
+            }
+            // Returning to open Overworld sky must resume normal solar exposure.
+            player.teleportTo(overworld, 8.5, 318, 8.5, java.util.Set.of(), 0, 0, false);
+            radiation.set(0);
+            server.getCommands().performPrefixedCommand(source, "scoreboard players set $is_day sr_boolean 1");
+            server.getCommands().performPrefixedCommand(source, "function sr:main_loop");
+            test.assertValueEqual(radiation.get(), 1, "Returning to daylight in the Overworld must resume exposure");
+            test.succeed();
+        } finally {
+            server.getPlayerList().remove(player);
+        }
+    }
+
+    private static void exposure(GameTestHelper test) {
+        var level = test.getLevel();
+        var server = level.getServer();
+        var player = connectRadbarPlayer(test,
+            new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "sr-exposure"));
+        var source = server.createCommandSourceStack().withEntity(player).withLevel(level);
+        try {
+            test.assertValueEqual(level.getMaxY(), 319, "Vanilla Overworld's highest valid block is still Y=319");
+            server.getCommands().performPrefixedCommand(source, "forceload add 64 64");
+            for (int y = level.getMinY(); y <= level.getMaxY(); y++) {
+                level.setBlockAndUpdate(new BlockPos(64, y, 64), Blocks.AIR.defaultBlockState());
+            }
+            player.teleportTo(64.5, 100.5, 64.5);
+            var cover = level.getScoreboard().getOrCreatePlayerScore(player,
+                level.getScoreboard().getObjective("sr_cur_cover_thickness"));
+            for (var air : List.of(Blocks.AIR, Blocks.CAVE_AIR, Blocks.VOID_AIR)) {
+                for (int y = 102; y <= 104; y++) {
+                    level.setBlockAndUpdate(new BlockPos(64, y, 64), air.defaultBlockState());
+                }
+                server.getCommands().performPrefixedCommand(source, "function sr:scripts/exposure_handler");
+                test.assertValueEqual(cover.get(), 0, "Every air variant must provide zero shielding");
+                test.assertTrue(player.entityTags().contains("not_covered"), "Air must leave the player exposed");
+            }
+            for (int count = 1; count <= 3; count++) {
+                level.setBlockAndUpdate(new BlockPos(64, 101 + count, 64), Blocks.STONE.defaultBlockState());
+                server.getCommands().performPrefixedCommand(source, "function sr:scripts/exposure_handler");
+                test.assertValueEqual(cover.get(), count, "Count real roof blocks accurately");
+                test.assertTrue(player.entityTags().contains("not_covered") == (count < 3),
+                    "Keep the existing three-block shelter requirement");
+            }
+            for (var roof : List.of(Blocks.GLASS, Blocks.OAK_LEAVES, Blocks.TINTED_GLASS)) {
+                for (int y = 102; y <= 104; y++) {
+                    level.setBlockAndUpdate(new BlockPos(64, y, 64), roof.defaultBlockState());
+                }
+                server.getCommands().performPrefixedCommand(source, "function sr:scripts/exposure_handler");
+                test.assertValueEqual(cover.get(), roof == Blocks.TINTED_GLASS ? 3 : 0,
+                    "Preserve transparent roof and tinted-glass behaviour");
+            }
+            player.teleportTo(64.5, 317.5, 64.5);
+            level.setBlockAndUpdate(new BlockPos(64, 319, 64), Blocks.STONE.defaultBlockState());
+            server.getCommands().performPrefixedCommand(source, "function sr:scripts/exposure_handler");
+            test.assertValueEqual(cover.get(), 1, "Out-of-world air above Y=319 must never complete a shelter");
+            test.assertValueEqual(level.getScoreboard().getOrCreatePlayerScore(player,
+                level.getScoreboard().getObjective("sr_raycast")).get(), 320, "Stop exactly at the exclusive ceiling");
+            player.teleportTo(64.5, 318.5, 64.5);
+            server.getCommands().performPrefixedCommand(source, "function sr:scripts/exposure_handler");
+            test.assertValueEqual(cover.get(), 0, "A scan starting above the build ceiling must inspect no blocks");
+            player.teleportTo(64.5, -20.5, 64.5);
+            for (int y = -19; y <= -17; y++) {
+                level.setBlockAndUpdate(new BlockPos(64, y, 64), Blocks.STONE.defaultBlockState());
+            }
+            server.getCommands().performPrefixedCommand(source, "function sr:scripts/exposure_handler");
+            test.assertValueEqual(cover.get(), 3, "Roof checks must work at fractional negative player heights");
+            test.succeed();
+        } finally {
+            server.getPlayerList().remove(player);
+            server.getCommands().performPrefixedCommand(source, "forceload remove 64 64");
+        }
     }
 
     private static List<String> hazmatPattern(String part) {

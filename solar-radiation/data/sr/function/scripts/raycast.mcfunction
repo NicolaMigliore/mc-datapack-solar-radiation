@@ -11,21 +11,17 @@
 #       effectively checking one block higher every "loop".         #
 #                                                                   #
 #####################################################################
-# NOTE: Scoreboard "sr_raycast" defines the block height that is being checked.
-
-# Increment the block height to check by 1,
-scoreboard players add @s sr_raycast 1
-
-# If the block above is "all_but_air" increment sr_cur_cover_thickness
+# sr_raycast is the Y coordinate of the block at the current execution position.
 scoreboard players set @s sr_found_cover 0
 
-# Exclude transparent blocs
-execute as @s unless block ~ ~1 ~ minecraft:air unless block ~ ~1 ~ #minecraft:leaves unless block ~ ~1 ~ #minecraft:impermeable run scoreboard players set @s sr_found_cover 1
-#run scoreboard players set $found_block sr_boolean 1
-# Include Tinted Glass
-execute as @s if block ~ ~1 ~ minecraft:tinted_glass run scoreboard players set @s sr_found_cover 1
+# The vanilla air tag includes air, cave_air, and void_air.
+execute unless block ~ ~ ~ #minecraft:air unless block ~ ~ ~ #minecraft:leaves unless block ~ ~ ~ #minecraft:impermeable run scoreboard players set @s sr_found_cover 1
+# Tinted glass still counts as shielding.
+execute if block ~ ~ ~ minecraft:tinted_glass run scoreboard players set @s sr_found_cover 1
 
-execute as @s if score @s sr_found_cover matches 1 run scoreboard players add @s sr_cur_cover_thickness 1
+execute if score @s sr_found_cover matches 1 run scoreboard players add @s sr_cur_cover_thickness 1
 
-# If raycast has not reached the top level (320) and shelter value is not valid --> run script again.
-execute positioned ~ ~1 ~ unless score @s sr_cur_cover_thickness >= $_min_shelter sr_int unless score @s sr_raycast >= $_sr_world_height sr_int run function sr:scripts/raycast
+# Y=320 is still the vanilla Overworld's exclusive build ceiling in 26.3.
+# Stop at the last valid block (319), or once enough shielding has been found.
+scoreboard players add @s sr_raycast 1
+execute positioned ~ ~1 ~ unless score @s sr_cur_cover_thickness >= $_min_shelter sr_int if score @s sr_raycast < $_sr_world_height sr_int run function sr:scripts/raycast
