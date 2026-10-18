@@ -3,11 +3,11 @@
   "category": "equipment",
   "pattern": [
     "L L",
-    "I I"
+    "S S"
   ],
   "key": {
     "L": "minecraft:leather",
-    "I": "minecraft:iron_ingot"
+    "S": "#sr:hazmat_sealants"
   },
   "result": {
     "id": "minecraft:chainmail_boots",

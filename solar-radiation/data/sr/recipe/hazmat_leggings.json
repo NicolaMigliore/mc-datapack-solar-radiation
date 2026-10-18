@@ -4,11 +4,12 @@
   "pattern": [
     "LIL",
     "L L",
-    "L L"
+    "S S"
   ],
   "key": {
     "L": "minecraft:leather",
-    "I": "minecraft:iron_ingot"
+    "I": "#sr:hazmat_metals",
+    "S": "#sr:hazmat_sealants"
   },
   "result": {
     "id": "minecraft:chainmail_leggings",

@@ -411,6 +411,18 @@ public class PotionGameTests {
         });
     }
 
+    private static List<String> hazmatPattern(String part) {
+        // validate.py runs from its temporary directory with a snapshot of the pack.
+        var path = java.nio.file.Path.of("packs", "solar-radiation", "data", "sr", "recipe",
+            "hazmat_" + part + ".json");
+        try (var reader = java.nio.file.Files.newBufferedReader(path)) {
+            return com.google.gson.JsonParser.parseReader(reader).getAsJsonObject()
+                .getAsJsonArray("pattern").asList().stream().map(element -> element.getAsString()).toList();
+        } catch (java.io.IOException error) {
+            throw new java.io.UncheckedIOException(error);
+        }
+    }
+
     private static void hazmatEquipment(GameTestHelper test) {
         var level = test.getLevel();
         var server = level.getServer();
@@ -420,7 +432,6 @@ public class PotionGameTests {
         server.getCommands().performPrefixedCommand(source, "advancement grant @s only sr:solar_radiation/root");
         test.runAfterDelay(5, () -> {
             String[] parts = {"helmet", "chestplate", "leggings", "boots"};
-            String[] patterns = {"LILIGILIL", "L LLILLIL", "LILL LL L", "L LI I   "};
             EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
             Item[] plainItems = {Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE,
                 Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS};
@@ -429,24 +440,52 @@ public class PotionGameTests {
             level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
             var samples = (Container) level.getBlockEntity(pos);
             for (int i = 0; i < parts.length; i++) {
-                var ingredients = new ArrayList<ItemStack>();
-                for (char symbol : patterns[i].toCharArray()) {
-                    ingredients.add(switch (symbol) {
-                        case 'L' -> new ItemStack(Items.LEATHER);
-                        case 'I' -> new ItemStack(Items.IRON_INGOT);
-                        case 'G' -> new ItemStack(Items.GLASS);
-                        default -> ItemStack.EMPTY;
-                    });
-                }
-                var input = CraftingInput.of(3, 3, ingredients);
-                var recipe = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
-                test.assertTrue(recipe.id().identifier().equals(Identifier.parse("sr:hazmat_" + parts[i])),
-                    "Expected the hazmat " + parts[i] + " crafting recipe");
-                gear[i] = recipe.value().assemble(input);
+                var rows = hazmatPattern(parts[i]);
+                var pattern = String.join("", rows);
                 server.getCommands().performPrefixedCommand(source,
                     "loot replace block 12 100 8 container." + i + " loot sr:custom_armor/hazmat_" + parts[i]);
-                test.assertTrue(ItemStack.isSameItemSameComponents(samples.getItem(i), gear[i]),
-                    "Loot and crafting components must agree for " + parts[i]);
+                // Check iron, copper, mixed ingots, and rejection of unsmelted copper.
+                // Skip metal variants for any piece whose pattern contains none.
+                for (int metalMode = 0; metalMode < (pattern.indexOf('I') < 0 ? 1 : 4); metalMode++) {
+                    for (var sealant : List.of(Items.HONEY_BOTTLE, Items.SLIME_BALL, Items.HONEYCOMB,
+                            Items.GLASS_BOTTLE, Items.AIR)) {
+                        var ingredients = new ArrayList<ItemStack>();
+                        int metalIndex = 0;
+                        for (char symbol : pattern.toCharArray()) {
+                            ingredients.add(switch (symbol) {
+                                case 'L' -> new ItemStack(Items.LEATHER);
+                                case 'I' -> new ItemStack(switch (metalMode) {
+                                    case 0 -> Items.IRON_INGOT;
+                                    case 1 -> Items.COPPER_INGOT;
+                                    case 2 -> metalIndex++ % 2 == 0 ? Items.IRON_INGOT : Items.COPPER_INGOT;
+                                    default -> Items.RAW_COPPER;
+                                });
+                                case 'G' -> new ItemStack(Items.GLASS);
+                                case 'S' -> sealant == Items.AIR ? ItemStack.EMPTY : new ItemStack(sealant);
+                                default -> ItemStack.EMPTY;
+                            });
+                        }
+                        var input = CraftingInput.of(rows.getFirst().length(), rows.size(), ingredients);
+                        var matched = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+                        if (metalMode == 3 || (sealant != Items.HONEY_BOTTLE && sealant != Items.SLIME_BALL)) {
+                            test.assertTrue(matched.isEmpty(), "Reject invalid metal or sealant for " + parts[i]);
+                            continue;
+                        }
+                        var recipe = matched.orElseThrow();
+                        test.assertTrue(recipe.id().identifier().equals(Identifier.parse("sr:hazmat_" + parts[i])),
+                            "Expected the hazmat " + parts[i] + " recipe with either metal and sealant");
+                        gear[i] = recipe.value().assemble(input);
+                        test.assertTrue(ItemStack.isSameItemSameComponents(samples.getItem(i), gear[i]),
+                            "Both metals and sealants must produce the same working hazmat " + parts[i]);
+                        var remainders = recipe.value().getRemainingItems(input);
+                        long bottles = remainders.stream().filter(item -> item.is(Items.GLASS_BOTTLE)).count();
+                        long sealantCount = pattern.chars().filter(symbol -> symbol == 'S').count();
+                        test.assertTrue(bottles == (sealant == Items.HONEY_BOTTLE ? sealantCount : 0),
+                            "Each honey bottle must return a glass bottle; slime leaves none for " + parts[i]);
+                        test.assertTrue(remainders.stream().allMatch(item -> item.isEmpty()
+                            || (item.is(Items.GLASS_BOTTLE) && item.getCount() == 1)), "Only the empty bottle may remain");
+                    }
+                }
                 player.setItemSlot(slots[i], gear[i].copy());
             }
             server.getCommands().performPrefixedCommand(source, "scoreboard players set $is_day sr_boolean 1");

@@ -44,7 +44,16 @@ Need to go outside? The you may want to dress for the occasion. You can craft ha
 
 Only hazmat pieces count toward protection and the "Suit up!" advancement; ordinary chainmail and renamed substitutes do not. Protection requires all four pieces to be worn. Renaming or enchanting genuine hazmat armor preserves its identity. Crafting and `/function sr:scripts/debug/give_full_hazmat` provide the same equipment.
 
-![Crafting hazmat suit](/assets/screenshots/01-hazmat-suit-craft.png)
+Craft each piece using the patterns below. **L** = leather, **I** = either an iron ingot or a copper ingot, **G** = glass, and **S** = either a honey bottle or a slime ball. Each honey bottle returns an empty glass bottle. You can mix metals and sealants within a recipe.
+
+```text
+Helmet   Chestplate   Leggings   Boots
+LLL      L L          LIL        L L
+LGL      LSL          L L        S S
+SSS      LIL          S S
+```
+
+A full suit costs **17 leather, 2 iron or copper ingots, 1 glass, and 8 sealants**. Slime provides an alternative to beekeeping; no custom intermediate material is needed.
 
 ### Decontamination potions
 Craft **Decontamination Powder** by combining **one raw copper and one spider eye** in any crafting grid. This shapeless recipe makes one powder, enough for a brewing batch of up to three bottles. The companion resource pack gives it the original powder texture.
@@ -90,7 +99,7 @@ Custom advancements will guide players through the new mechanics as well as offe
 2. Put `dist/solar-radiation-resourcepack_mc_26.3.zip` in Minecraft's `resourcepacks` folder and enable it, replacing the previous resource pack.
 3. Open the world in Minecraft Java 26.3. After updating trade definitions, exit and reopen the world or restart the server; `/reload` is sufficient for function changes but does not reload trade registries. When upgrading an existing world, make a backup first.
 
-This version uses native brewing recipes, data pack format 121.0, and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3). Radiation thresholds and hazmat crafting ingredients are unchanged. UUID-based radiation bars replace the old four-player limit. Reloading automatically removes the four legacy bars.
+This version uses native brewing recipes, data pack format 121.0, and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3). Radiation thresholds are unchanged. UUID-based radiation bars replace the old four-player limit. Reloading automatically removes the four legacy bars.
 
 ## Developer validation (optional)
 With Python 3 and a Java 25 JDK installed, download the official Java 26.3 server JAR and run:

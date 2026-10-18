@@ -2,14 +2,14 @@
   "type": "crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "LIL",
-    "IGI",
-    "LIL"
+    "LLL",
+    "LGL",
+    "SSS"
   ],
   "key": {
     "L": "minecraft:leather",
-    "I": "minecraft:iron_ingot",
-    "G": "minecraft:glass"
+    "G": "minecraft:glass",
+    "S": "#sr:hazmat_sealants"
   },
   "result": {
     "id": "minecraft:chainmail_helmet",
