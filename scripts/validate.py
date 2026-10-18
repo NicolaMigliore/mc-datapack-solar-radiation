@@ -8,9 +8,11 @@ Uses Mojang's GameTest entry point; does not start a public multiplayer server.
 import argparse
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
@@ -58,6 +60,23 @@ def validate_files():
             namespace, name = texture["texture"].split(":")
             if not (assets.parent / namespace / "textures/entity/equipment" / layer / (name + ".png")).is_file():
                 raise ValueError(f"Missing equipment texture {texture}")
+    for path in (assets / "post_effect").glob("*.json"):
+        effect = json.loads(path.read_text())
+        targets = set(effect.get("targets", {})) | {"minecraft:main"}
+        for render_pass in effect["passes"]:
+            if render_pass["output"] not in targets:
+                raise ValueError(f"Missing post-effect target in {path}")
+            for key, extension in (("vertex_shader", ".vsh"), ("fragment_shader", ".fsh")):
+                namespace, shader = render_pass[key].split(":")
+                if namespace == "sr" and not (assets / "shaders" / (shader + extension)).is_file():
+                    raise ValueError(f"Missing shader {shader} in {path}")
+            for source in render_pass.get("inputs", []):
+                if source.get("target") not in targets:
+                    raise ValueError(f"Missing post-effect input target in {path}")
+    visuals = (functions / "scripts/radiation/update_visuals.mcfunction").read_text()
+    for effect in re.findall(r"posteffect (?:add|remove) @s (sr:[a-z0-9_/-]+)", visuals):
+        if not (assets / "post_effect" / (effect.split(":")[1] + ".json")).is_file():
+            raise ValueError(f"Missing post effect {effect}")
     print(f"Parsed {count} JSON/metadata files; function references resolved.")
 
 
@@ -77,6 +96,22 @@ def create_tests(packs):
         "type": "minecraft:function", "environment": "sr_validation:smoke",
         "function": "sr_validation:potion_use", "max_ticks": 60,
         "setup_ticks": 140, "structure": "minecraft:empty"})
+    write_json(data / "test_instance/hazmat_equipment.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:hazmat_equipment", "max_ticks": 60,
+        "setup_ticks": 120, "structure": "minecraft:empty"})
+    write_json(data / "test_instance/radiation_visuals.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:radiation_visuals", "max_ticks": 60,
+        "setup_ticks": 120, "structure": "minecraft:empty"})
+    write_json(data / "test_instance/radiation_death.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:radiation_death", "max_ticks": 100,
+        "setup_ticks": 120, "structure": "minecraft:empty"})
+    write_json(data / "test_instance/multiplayer_radbar.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:multiplayer_radbar", "max_ticks": 100,
+        "setup_ticks": 220, "structure": "minecraft:empty"})
     functions = data / "function"
     functions.mkdir(parents=True)
     (functions / "setup.mcfunction").write_text(
@@ -102,13 +137,27 @@ def create_tests(packs):
                 armor.append(f'execute unless items entity @e[tag=sr_validation,limit=1] armor.{slot} {item["id"]}[minecraft:damage~{{min:1}}] run say SR_VALIDATION_FAIL: {part} durability')
     (functions / "armor.mcfunction").write_text("\n".join(armor) + "\n", encoding="utf-8")
     create_brewing_tests(functions)
+    create_reagent_tests(data)
+
+
+def create_reagent_tests(data):
+    # Exercise the production powder crafting and brewing recipes.
+    write_json(data / "test_instance/custom_reagent.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:custom_reagent", "max_ticks": 60,
+        "setup_ticks": 100, "structure": "minecraft:empty"})
 
 
 def create_brewing_tests(functions):
-    def spec(item):
+    def spec(item, count=None):
+        if isinstance(item, str):
+            item = {"id": item}
         components = item.get("components", {})
-        suffix = ",".join(k + "=" + json.dumps(v, separators=(",", ":"))
-                          for k, v in components.items())
+        predicates = [k + "=" + json.dumps(v, separators=(",", ":"))
+                      for k, v in components.items()]
+        if count is not None:
+            predicates.append(f"count={count}")
+        suffix = ",".join(predicates)
         return item["id"] + ("[" + suffix + "]" if suffix else "")
 
     def stage_item(recipe):
@@ -125,6 +174,8 @@ def create_brewing_tests(functions):
     unstable = stage_item("unstable_copper_solution")
     drink = stage_item("decontamination_potion")
     splash = stage_item("splash_decontamination_potion")
+    powder = json.loads((ROOT / "solar-radiation/data/sr/recipe/decontamination_powder.json")
+                        .read_text())["result"]
     water = {"id": "minecraft:potion", "components": {"minecraft:potion_contents": {"potion": "minecraft:water"}}}
     weakness = {"id": "minecraft:potion", "components": {"minecraft:potion_contents": {"potion": "minecraft:weakness"}}}
     renamed = json.loads(json.dumps(weakness))
@@ -134,16 +185,16 @@ def create_brewing_tests(functions):
         start.append(f"item replace block 0 100 4 container.{slot} with {spec(water)}")
     start.append("item replace block 0 100 4 container.3 with minecraft:fermented_spider_eye 2")
     # These stands must never brew: no stage skipping or name-only spoofing.
-    negatives = [(water, "minecraft:raw_copper"), (weakness, "minecraft:bone_meal"),
+    negatives = [(water, powder), (weakness, "minecraft:raw_copper"), (weakness, "minecraft:bone_meal"),
                  (renamed, "minecraft:bone_meal"), (unstable, "minecraft:gunpowder")]
     for x, (item, reagent) in enumerate(negatives, 3):
         start += fuel(x) + [f"item replace block {x} 100 4 container.0 with {spec(item)}",
-                           f"item replace block {x} 100 4 container.3 with {reagent} 2"]
+                           f"item replace block {x} 100 4 container.3 with {spec(reagent)} 2"]
     start.append("schedule function sr_validation:brewing_weakness 10t")
     write("brewing_start", start)
 
     for name, item, reagent, next_name in [
-        ("weakness", weakness, "minecraft:raw_copper", "unstable"),
+        ("weakness", weakness, powder, "unstable"),
         ("unstable", unstable, "minecraft:bone_meal", "drinkable"),
         ("drinkable", drink, "minecraft:gunpowder", "splash"),
         ("splash", splash, None, None),
@@ -151,17 +202,17 @@ def create_brewing_tests(functions):
         commands = []
         for slot in range(3):
             commands.append(f"execute unless items block 0 100 4 container.{slot} {spec(item)} run say SR_VALIDATION_FAIL: {name} bottle {slot}")
-        consumed = {"weakness": "minecraft:fermented_spider_eye", "unstable": "minecraft:raw_copper",
+        consumed = {"weakness": "minecraft:fermented_spider_eye", "unstable": powder,
                     "drinkable": "minecraft:bone_meal", "splash": "minecraft:gunpowder"}[name]
-        commands.append(f"execute unless items block 0 100 4 container.3 {consumed}[count=1] run say SR_VALIDATION_FAIL: {name} reagent consumption")
+        commands.append(f"execute unless items block 0 100 4 container.3 {spec(consumed, count=1)} run say SR_VALIDATION_FAIL: {name} reagent consumption")
         for x, (unchanged, original_reagent) in enumerate(negatives, 3):
             commands += [f"execute unless items block {x} 100 4 container.0 {spec(unchanged)} run say SR_VALIDATION_FAIL: forbidden recipe {x}",
-                         f"execute unless items block {x} 100 4 container.3 {original_reagent}[count=2] run say SR_VALIDATION_FAIL: forbidden reagent consumption {x}"]
+                         f"execute unless items block {x} 100 4 container.3 {spec(original_reagent, count=2)} run say SR_VALIDATION_FAIL: forbidden reagent consumption {x}"]
         if reagent:
             if name in ("unstable", "drinkable"):
                 sample_slot = 2 if name == "unstable" else 1
                 commands.append(f"item replace block 0 100 0 container.{sample_slot} from block 0 100 4 container.0")
-            commands += [f"item replace block 0 100 4 container.3 with {reagent} 2",
+            commands += [f"item replace block 0 100 4 container.3 with {spec(reagent)} 2",
                          f"schedule function sr_validation:brewing_{next_name} 10t"]
         else:
             commands.append("say SR_VALIDATION_COMPLETE")
@@ -171,6 +222,8 @@ def create_brewing_tests(functions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server-jar", required=True, type=Path)
+    parser.add_argument("--client-jar", type=Path,
+                        help="Optional installed 26.3 client JAR: validate post-effect codecs and compile shaders")
     args = parser.parse_args()
     server = args.server_jar.resolve()
     with zipfile.ZipFile(server) as jar:
@@ -212,11 +265,45 @@ def main():
                 or "Found validation problem" in line]
     report = work / "report.xml"
     cases = ET.parse(report).findall(".//testcase") if report.exists() else []
-    tests_passed = len(cases) == 2 and all(case.find("failure") is None and case.find("error") is None for case in cases)
+    expected = {"sr_validation:smoke", "sr_validation:potion_use", "sr_validation:custom_reagent",
+                "sr_validation:hazmat_equipment", "sr_validation:radiation_visuals",
+                "sr_validation:radiation_death", "sr_validation:multiplayer_radbar"}
+    tests_passed = (len(cases) == len(expected) and {case.get("name") for case in cases} == expected
+                    and all(case.find("failure") is None and case.find("error") is None for case in cases))
     if result.returncode or problems or "SR_VALIDATION_COMPLETE" not in log or not tests_passed:
         print("\n".join(problems) or log[-6000:])
         raise SystemExit(f"Validation failed; see {work / 'output.log'}")
     print("Minecraft 26.3 loaded the datapack without errors; all smoke checks passed.")
+    if args.client_jar:
+        validate_client_shaders(args.client_jar.resolve(), work)
+
+
+def validate_client_shaders(client, work):
+    # Use the installed client's codec, shaderc compiler, and libraries. No
+    # client window is opened; this checks compilation, not in-game appearance.
+    metadata = json.loads(client.with_suffix(".json").read_text(encoding="utf-8"))
+    if metadata["id"] != "26.3":
+        raise ValueError("Use an installed Minecraft 26.3 client")
+    library_root = client.parent.parent.parent / "libraries"
+    classpath = [str(client)]
+    native_classifier = {"nt": "natives-windows"}.get(os.name, "natives-linux")
+    if sys.platform == "darwin":
+        native_classifier = "natives-macos"
+    if platform.machine().lower() in ("arm64", "aarch64"):
+        native_classifier += "-arm64"
+    for library in metadata["libraries"]:
+        name = library["name"].split(":")
+        if len(name) > 3 and name[3].startswith("natives-") and name[3] != native_classifier:
+            continue
+        artifact = library.get("downloads", {}).get("artifact", {})
+        path = library_root / artifact.get("path", "missing")
+        if path.is_file():
+            classpath.append(str(path))
+    source = work / "ShaderValidation.java"
+    shutil.copyfile(ROOT / "tests/ShaderValidation.java", source)
+    subprocess.run(["java", "--enable-native-access=ALL-UNNAMED", "--class-path", os.pathsep.join(classpath), str(source),
+                    str(ROOT / "solar-radiation-resourcepack"), str(client)],
+                   cwd=work, check=True, timeout=90)
 
 
 if __name__ == "__main__":

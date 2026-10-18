@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_boots",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "item_model": "sr:hazmat_boots",
+              "equippable": {
+                "slot": "feet",
+                "asset_id": "sr:hazmat_suit"
+              },
+              "minecraft:custom_name": {
+                "text": "Hazmat Boots",
+                "color": "#ffd22c"
+              },
+              "custom_data": {
+                "sr:hazmat_boots": 1
+              },
+              "custom_model_data": {
+                "floats": [
+                  100100
+                ]
+              },
+              "lore": [
+                "Part of the hazmat suit set.",
+                "If complete, the suit will protect from radiation."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

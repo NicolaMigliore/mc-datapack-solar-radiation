@@ -11,7 +11,7 @@
             "type": "minecraft:set_components",
             "components": {
               "minecraft:custom_name": {
-                "text": "Unstable Copper Solution",
+                "text": "Unstable Decontamination Potion",
                 "italic": false,
                 "color": "#cd7f32"
               },

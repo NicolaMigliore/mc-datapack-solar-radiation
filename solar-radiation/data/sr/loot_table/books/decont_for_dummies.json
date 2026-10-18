@@ -48,7 +48,7 @@
                         "bold": false
                       },
                       {
-                        "text": "1. Weakness",
+                        "text": "Crafting powder",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -62,7 +62,7 @@
                         "bold": false
                       },
                       {
-                        "text": "2. Copper solution",
+                        "text": "1. Weakness",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -76,7 +76,7 @@
                         "bold": false
                       },
                       {
-                        "text": "Do not drink!",
+                        "text": "2. Unstable potion",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -90,7 +90,7 @@
                         "bold": false
                       },
                       {
-                        "text": "3. Stabilization",
+                        "text": "Do not drink!",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -104,7 +104,7 @@
                         "bold": false
                       },
                       {
-                        "text": "4. Splash potion",
+                        "text": "3. Stabilization",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -118,7 +118,7 @@
                         "bold": false
                       },
                       {
-                        "text": "Using the cure",
+                        "text": "4. Splash potion",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -132,7 +132,7 @@
                         "bold": false
                       },
                       {
-                        "text": "Staying safe",
+                        "text": "Using the cure",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
@@ -146,13 +146,27 @@
                         "bold": false
                       },
                       {
-                        "text": "Quick reference",
+                        "text": "Staying safe",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 11
+                        }
+                      },
+                      {
+                        "text": "\n",
+                        "bold": false
+                      },
+                      {
+                        "text": "Quick reference",
+                        "bold": false,
+                        "underlined": true,
+                        "color": "dark_gray",
+                        "click_event": {
+                          "action": "change_page",
+                          "page": 12
                         }
                       },
                       {
@@ -167,7 +181,19 @@
                         "color": "gold"
                       },
                       {
-                        "text": "For one batch:\n\n1 fermented eye\n1 raw copper\n1 bone meal\n\nOptional:\ngunpowder.",
+                        "text": "For one batch:\n\n1 fermented eye\n1 raw copper\n1 spider eye\n1 bone meal\n\nFuel: blaze powder\nOptional: gunpowder.",
+                        "bold": false,
+                        "color": "dark_gray"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Crafting powder\n\n",
+                        "bold": true,
+                        "color": "gold"
+                      },
+                      {
+                        "text": "Raw Copper\n+ Spider Eye\n= Decontamination\nPowder\n\nCombine them in a\ncrafting grid.\n\nOne powder treats\nup to three bottles.",
                         "bold": false,
                         "color": "dark_gray"
                       }
@@ -186,12 +212,12 @@
                     ],
                     [
                       {
-                        "text": "2. Copper\n\n",
+                        "text": "2. Unstable\n\n",
                         "bold": true,
                         "color": "gold"
                       },
                       {
-                        "text": "Potion of Weakness\n+ Raw Copper\n= Unstable Copper\nSolution\n\nAdd raw copper in and let it brew.\n\nYou are not done yet.",
+                        "text": "Potion of Weakness\n+ Decontamination\nPowder\n= Unstable\nDecontamination\nPotion\n\nAdd the powder and\nlet it brew.\n\nYou are not done yet.",
                         "bold": false,
                         "color": "dark_gray"
                       }
@@ -203,7 +229,7 @@
                         "color": "dark_red"
                       },
                       {
-                        "text": "unstable solutions are known to cause more harm than good.\n\n Severe nausea has been reported in the past.\n\n\nAdd bone meal\nbefore drinking.",
+                        "text": "Unstable potions are known to cause more harm than good.\n\n Severe nausea has been reported in the past.\n\n\nAdd bone meal\nbefore drinking.",
                         "bold": false,
                         "color": "dark_red"
                       }
@@ -215,7 +241,7 @@
                         "color": "gold"
                       },
                       {
-                        "text": "Unstable Copper\nSolution\n+ Bone Meal\n= Potion of\nDecontamination\n\nAdd bone meal and watch it bubble.\n\nGreen means ready!",
+                        "text": "Unstable\nDecontamination\nPotion\n+ Bone Meal\n= Potion of\nDecontamination\n\nAdd bone meal and\nwatch it bubble.\n\nGreen means ready!",
                         "bold": false,
                         "color": "dark_gray"
                       }
@@ -251,7 +277,7 @@
                         "color": "gold"
                       },
                       {
-                        "text": "Find shelter before\ntreatment. Sunlight\ncan contaminate you\nagain.\n\nAn intact hazmat\nsuit protects you\noutside.\n\nNever drink the\nunstable solution.",
+                        "text": "Find shelter before\ntreatment. Sunlight\ncan contaminate you\nagain.\n\nAn intact hazmat\nsuit protects you\noutside.\n\nNever drink the\nunstable potion.",
                         "bold": false,
                         "color": "dark_gray"
                       }
@@ -263,7 +289,7 @@
                         "color": "gold"
                       },
                       {
-                        "text": "Water + fermented\neye = Weakness\n\nWeakness + raw\ncopper = Unstable\n\nUnstable + bone\nmeal\n= Decontamination\n\nCure + gunpowder\n= Splash cure",
+                        "text": "Copper + spider eye\n= Powder\nWater + fermented\neye = Weakness\n\nWeakness + powder\n= Unstable potion\n\nUnstable + bone meal\n= Decontamination\nCure + gunpowder\n= Splash cure",
                         "bold": false,
                         "color": "dark_gray"
                       }

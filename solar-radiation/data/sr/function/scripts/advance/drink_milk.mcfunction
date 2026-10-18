@@ -5,3 +5,5 @@ execute if score @s sr_rad_levels matches ..60 run scoreboard players set @s sr_
 advancement revoke @s only sr:solar_radiation/drink_milk_check
 
 # Use scoreboard based on "minecraft.used:minecraft.milk_bucket" to check if player has drinken milk ad trigger advancement.
+
+function sr:scripts/radiation/update_visuals

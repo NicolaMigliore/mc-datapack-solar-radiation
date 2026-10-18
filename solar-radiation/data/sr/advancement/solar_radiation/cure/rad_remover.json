@@ -48,7 +48,7 @@
       }
     }
   },
-  "parent": "sr:solar_radiation/cure/powder_my_nose",
+  "parent": "sr:solar_radiation/cure/unstable_decontamination",
   "requirements": [
     [
       "requirement"

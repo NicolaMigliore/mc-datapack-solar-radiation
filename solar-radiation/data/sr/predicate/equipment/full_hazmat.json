@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "equipment": {
+      "head": {
+        "items": "minecraft:chainmail_helmet",
+        "components": {
+          "minecraft:item_model": "sr:hazmat_helmet"
+        }
+      },
+      "chest": {
+        "items": "minecraft:chainmail_chestplate",
+        "components": {
+          "minecraft:item_model": "sr:hazmat_chestplate"
+        }
+      },
+      "legs": {
+        "items": "minecraft:chainmail_leggings",
+        "components": {
+          "minecraft:item_model": "sr:hazmat_leggings"
+        }
+      },
+      "feet": {
+        "items": "minecraft:chainmail_boots",
+        "components": {
+          "minecraft:item_model": "sr:hazmat_boots"
+        }
+      }
+    }
+  }
+}

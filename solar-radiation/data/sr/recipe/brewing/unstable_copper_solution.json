@@ -7,13 +7,26 @@
     }
   },
   "reagent": {
-    "item": "minecraft:raw_copper"
+    "item": "minecraft:paper",
+    "potion_contents": {
+      "effects": {
+        "contains": [
+          {
+            "minecraft:luck": {
+              "amplifier": 7,
+              "duration": 1
+            }
+          }
+        ],
+        "size": 1
+      }
+    }
   },
   "output": {
     "id": "minecraft:potion",
     "components": {
       "minecraft:custom_name": {
-        "text": "Unstable Copper Solution",
+        "text": "Unstable Decontamination Potion",
         "italic": false,
         "color": "#cd7f32"
       },

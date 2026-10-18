@@ -10,9 +10,13 @@
 #                                                                   #
 #####################################################################
 
+# Remove radiation visuals before removing their scoreboards.
+execute as @a run function sr:scripts/radiation/clear_visuals
+
 # scoreboard objectives remove sr_boolean
 scoreboard objectives remove sr_int
 scoreboard objectives remove sr_rad_levels
+scoreboard objectives remove sr_deaths
 scoreboard objectives remove sr_raycast
 scoreboard objectives remove sr_found_cover
 scoreboard objectives remove sr_damage_equipment
@@ -39,6 +43,7 @@ function sr:scripts/gather/gather_uninstall
 
 
 # Remove tags
+tag @a remove sr_dead
 tag @a remove sr_rad_level_0
 tag @a remove sr_rad_level_1
 tag @a remove sr_rad_level_2

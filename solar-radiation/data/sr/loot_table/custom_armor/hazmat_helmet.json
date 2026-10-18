@@ -1,38 +1,40 @@
 {
+  "type": "minecraft:generic",
   "pools": [
     {
       "rolls": 1,
       "entries": [
         {
-          "type": "item",
-          "weight": 1,
+          "type": "minecraft:item",
           "name": "minecraft:chainmail_helmet",
-          "modifier": [
-            {
-              "count": 1,
-              "type": "set_count"
-            },
-            {
-              "components": {
-                "minecraft:item_name": {
-                  "text": "Hazmat Helmet",
-                  "color": "gold"
-                }
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "item_model": "sr:hazmat_helmet",
+              "equippable": {
+                "slot": "head",
+                "asset_id": "sr:hazmat_suit"
               },
-              "type": "set_components"
-            },
-            {
-              "type": "minecraft:set_lore",
+              "minecraft:custom_name": {
+                "text": "Hazmat Helmet",
+                "color": "#ffd22c"
+              },
+              "custom_data": {
+                "sr:hazmat_helmet": 1
+              },
+              "custom_model_data": {
+                "floats": [
+                  100103
+                ]
+              },
               "lore": [
                 "Part of the hazmat suit set.",
                 "If complete, the suit will protect from radiation."
-              ],
-              "mode": "replace_all"
+              ]
             }
-          ]
+          }
         }
       ]
     }
-  ],
-  "type": "minecraft:generic"
+  ]
 }

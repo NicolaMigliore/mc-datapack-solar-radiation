@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chainmail_chestplate",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "item_model": "sr:hazmat_chestplate",
+              "equippable": {
+                "slot": "chest",
+                "asset_id": "sr:hazmat_suit"
+              },
+              "minecraft:custom_name": {
+                "text": "Hazmat Chestplate",
+                "color": "#ffd22c"
+              },
+              "custom_data": {
+                "sr:hazmat_chestplate": 1
+              },
+              "custom_model_data": {
+                "floats": [
+                  100102
+                ]
+              },
+              "lore": [
+                "Part of the hazmat suit set.",
+                "If complete, the suit will protect from radiation."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

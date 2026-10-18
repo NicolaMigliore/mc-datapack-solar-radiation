@@ -1,22 +1,52 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:potion",
+      "id": "minecraft:paper",
       "components": {
+        "minecraft:item_model": "sr:decontamination_powder",
+        "minecraft:custom_model_data": {
+          "floats": [
+            1918001
+          ]
+        },
+        "minecraft:custom_name": {
+          "text": "Decontamination Powder",
+          "italic": false,
+          "color": "aqua"
+        },
+        "minecraft:custom_data": {
+          "sr:decontamination_powder": true
+        },
+        "minecraft:lore": [
+          {
+            "text": "Brew with a Potion of Weakness.",
+            "italic": false,
+            "color": "gray"
+          },
+          {
+            "text": "Stabilize the result with bone meal.",
+            "italic": false,
+            "color": "gray"
+          }
+        ],
         "minecraft:potion_contents": {
-          "custom_color": 13467442,
           "custom_effects": [
             {
-              "id": "minecraft:nausea",
-              "amplifier": 0,
-              "duration": 100
+              "id": "minecraft:luck",
+              "amplifier": 7,
+              "duration": 1
             }
+          ]
+        },
+        "minecraft:tooltip_display": {
+          "hidden_components": [
+            "minecraft:potion_contents"
           ]
         }
       }
     },
-    "title": "Handle with care",
-    "description": "Brew an Unstable Copper Solution"
+    "title": "Let me just powder my nose",
+    "description": "Craft Decontamination Powder"
   },
   "criteria": {
     "requirement": {
@@ -24,20 +54,10 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:potion",
+            "items": "minecraft:paper",
             "predicates": {
-              "minecraft:potion_contents": {
-                "effects": {
-                  "contains": [
-                    {
-                      "minecraft:nausea": {
-                        "amplifier": 0,
-                        "duration": 100
-                      }
-                    }
-                  ],
-                  "size": 1
-                }
+              "minecraft:custom_data": {
+                "sr:decontamination_powder": true
               }
             }
           }

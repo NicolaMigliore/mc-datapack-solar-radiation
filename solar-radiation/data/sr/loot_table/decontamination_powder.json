@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_model": "sr:decontamination_powder",
+              "minecraft:custom_model_data": {
+                "floats": [
+                  1918001
+                ]
+              },
+              "minecraft:custom_name": {
+                "text": "Decontamination Powder",
+                "italic": false,
+                "color": "aqua"
+              },
+              "minecraft:custom_data": {
+                "sr:decontamination_powder": true
+              },
+              "minecraft:lore": [
+                {
+                  "text": "Brew with a Potion of Weakness.",
+                  "italic": false,
+                  "color": "gray"
+                },
+                {
+                  "text": "Stabilize the result with bone meal.",
+                  "italic": false,
+                  "color": "gray"
+                }
+              ],
+              "minecraft:potion_contents": {
+                "custom_effects": [
+                  {
+                    "id": "minecraft:luck",
+                    "amplifier": 7,
+                    "duration": 1
+                  }
+                ]
+              },
+              "minecraft:tooltip_display": {
+                "hidden_components": [
+                  "minecraft:potion_contents"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

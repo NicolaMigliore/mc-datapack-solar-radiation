@@ -1,24 +1,27 @@
 {
-    "display": {
-        "title": "Solar Radiation",
-        "description": "Survive in an unforgiving radiated wasteland",
-        "icon": {
-            "id": "minecraft:sunflower"
-        },
-        "background": "minecraft:gui/advancements/backgrounds/stone",
-        "show_toast": false,
-        "announce_to_chat": false
+  "display": {
+    "title": "Solar Radiation",
+    "description": "Survive in an unforgiving radiated wasteland",
+    "icon": {
+      "id": "minecraft:sunflower",
+      "components": {
+        "minecraft:item_model": "sr:sr_logo"
+      }
     },
-    "criteria": {
-        "trigger": {
-            "trigger": "minecraft:tick"
-        }
-    },
-    "rewards": {
-        "loot": [
-            "sr:books/intro_book",
-            "sr:books/decont_for_dummies"
-        ],
-        "function":"sr:restart_datapack"
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:tick"
     }
+  },
+  "rewards": {
+    "loot": [
+      "sr:books/intro_book",
+      "sr:books/decont_for_dummies"
+    ],
+    "function": "sr:scripts/player_join"
+  }
 }
