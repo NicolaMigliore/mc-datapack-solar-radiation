@@ -62,6 +62,19 @@ Brew up to three bottles at a time. Drinking the orange intermediate adds **30 r
 
 Custom cauldron kits remain retired; use a normal brewing stand. Craft fresh powder: powder from older cauldron-based releases lacks the brewing signature and will not work. Previously brewed Unstable Copper Solutions can still be stabilized with bone meal and retain their radiation effect when drunk. Remove the experimental reagent test addon from the world before using this version; its demonstration recipe bypasses the intended brewing steps. Newly generated copies of *Decontamination for Dummies* explain the new brewing process; get a fresh guide with `/loot give @s loot sr:books/decont_for_dummies`.
 
+### Villager trades
+Novice clerics can sell one Decontamination Powder for **10 emeralds**. Wandering traders can sell one powder for **15 emeralds** or one drinkable Potion of Decontamination for **20 emeralds**.
+
+These offers join the existing trade pools, so they are not guaranteed on every merchant. They are available across all villager biome variants. Clerics stock 12 powder purchases per restock; wandering traders stock six powder purchases and three potion purchases when those offers appear. Prices shown are base prices and follow normal trading adjustments. Existing generated offers are kept: find a new merchant or reroll an untraded novice cleric to try the expanded pool.
+
+After installing or changing trade definitions, **exit and reopen the world**, or restart the server. `/reload` alone does not reload the trade registries. With this pack and vanilla trade pools, a fresh novice cleric chooses two of three offers, giving a **2/3 chance** of selling powder.
+
+For an in-game test with cheats enabled, summon fresh clerics with the command below. Repeat for independent rolls; these test villagers have their AI disabled so they keep their profession without a brewing stand.
+
+```mcfunction
+/summon minecraft:villager ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:cleric",level:1}}
+```
+
 ### Advancements
 Custom advancements will guide players through the new mechanics as well as offer some end goals.
 
@@ -75,7 +88,7 @@ Custom advancements will guide players through the new mechanics as well as offe
 ## Installation for Minecraft Java 26.3
 1. Put `dist/solar-radiation_mc_26.3.zip` in your world's `datapacks` folder, replacing the previous Solar Radiation datapack.
 2. Put `dist/solar-radiation-resourcepack_mc_26.3.zip` in Minecraft's `resourcepacks` folder and enable it, replacing the previous resource pack.
-3. Open the world in Minecraft Java 26.3, or run `/reload` if it is already open. When upgrading an existing world, make a backup first.
+3. Open the world in Minecraft Java 26.3. After updating trade definitions, exit and reopen the world or restart the server; `/reload` is sufficient for function changes but does not reload trade registries. When upgrading an existing world, make a backup first.
 
 This version uses native brewing recipes, data pack format 121.0, and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3). Radiation thresholds and hazmat crafting ingredients are unchanged. UUID-based radiation bars replace the old four-player limit. Reloading automatically removes the four legacy bars.
 
@@ -87,6 +100,8 @@ python scripts/validate.py --server-jar /path/to/server.jar
 ```
 
 The script checks JSON, function references, and internal resource-pack references, then runs Minecraft's GameTest server in a new temporary directory. It loads the complete datapack and checks installation, day/night detection, generated items, armor durability and breakage, and curing detection. A visual-effects test checks every stage boundary, rising and falling radiation, repeated updates, cure and milk cleanup, state resynchronization, and preservation of unrelated post effects. A native player death/respawn test verifies immediate cleanup, no radiation accumulation on the death screen, a clean respawn, and normal fresh exposure afterward. A multiplayer bar test connects twelve players with independent values and a thirteenth newcomer, then checks ownership, legacy-bar migration, reload, reconnect, death/respawn, and online/offline cleanup. A hazmat integration test crafts all four pieces, compares them with loot-table output, and checks full-suit protection, missing pieces, renamed substitutes, durability wear and breakage, and advancement recognition. Actual brewing stands run all four brewing steps with three bottles, checking ingredient consumption and rejecting skipped steps, raw copper, and renamed substitutes. The powder test uses the loaded crafting recipe and checks that its effect signature survives crafting, ordinary paper and custom-data-only copies fail, and the internal effect tooltip is hidden. A small Java test launcher also exercises drinking the intermediate, drinking the cure, and applying the splash cure to a player and a contaminated mob. Brewing fuel is accelerated only in the test world. Logs and the test world stay in that temporary directory.
+
+The merchant trade test checks the native trade pools, preserves vanilla offers, verifies all three prices and payment consumption, and compares purchased items with their loot-table equivalents so brewing and curing components stay intact.
 
 To also validate the post-effect format with Minecraft's client codec and compile the shaders offline, add `--client-jar /path/to/.minecraft/versions/26.3/26.3.jar`. This needs a complete launcher installation, including the adjacent version JSON and downloaded libraries. It opens no client window. Shader compilation and server tests do not verify the final appearance: check the haze in-game at different radiation levels, in bright and dark areas, and at your normal screen resolution.
 

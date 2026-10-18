@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "sr:wandering_trader/decontamination_powder",
+    "sr:wandering_trader/decontamination_potion"
+  ]
+}

@@ -112,6 +112,10 @@ def create_tests(packs):
         "type": "minecraft:function", "environment": "sr_validation:smoke",
         "function": "sr_validation:multiplayer_radbar", "max_ticks": 100,
         "setup_ticks": 220, "structure": "minecraft:empty"})
+    write_json(data / "test_instance/decontamination_trades.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:decontamination_trades", "max_ticks": 60,
+        "setup_ticks": 120, "structure": "minecraft:empty"})
     functions = data / "function"
     functions.mkdir(parents=True)
     (functions / "setup.mcfunction").write_text(
@@ -267,7 +271,8 @@ def main():
     cases = ET.parse(report).findall(".//testcase") if report.exists() else []
     expected = {"sr_validation:smoke", "sr_validation:potion_use", "sr_validation:custom_reagent",
                 "sr_validation:hazmat_equipment", "sr_validation:radiation_visuals",
-                "sr_validation:radiation_death", "sr_validation:multiplayer_radbar"}
+                "sr_validation:radiation_death", "sr_validation:multiplayer_radbar",
+                "sr_validation:decontamination_trades"}
     tests_passed = (len(cases) == len(expected) and {case.get("name") for case in cases} == expected
                     and all(case.find("failure") is None and case.find("error") is None for case in cases))
     if result.returncode or problems or "SR_VALIDATION_COMPLETE" not in log or not tests_passed:

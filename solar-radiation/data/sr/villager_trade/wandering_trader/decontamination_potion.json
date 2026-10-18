@@ -1,0 +1,45 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 20
+  },
+  "gives": {
+    "id": "minecraft:potion",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": {
+        "text": "Potion of Decontamination",
+        "italic": false,
+        "color": "aqua"
+      },
+      "minecraft:custom_data": {
+        "sr:decontamination_potion": true
+      },
+      "minecraft:lore": [
+        {
+          "text": "Clears radiation contamination.",
+          "italic": false,
+          "color": "gray"
+        },
+        {
+          "text": "Existing symptoms take time to fade.",
+          "italic": false,
+          "color": "gray"
+        }
+      ],
+      "minecraft:potion_contents": {
+        "custom_color": 760906,
+        "custom_effects": [
+          {
+            "id": "minecraft:luck",
+            "amplifier": 0,
+            "duration": 40
+          }
+        ]
+      }
+    }
+  },
+  "max_uses": 3,
+  "xp": 1,
+  "reputation_discount": 0.05
+}

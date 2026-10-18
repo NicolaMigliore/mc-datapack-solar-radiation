@@ -53,8 +53,92 @@ public class PotionGameTests {
             register.accept(
                 ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:multiplayer_radbar")),
                 PotionGameTests::multiplayerRadbar);
+            register.accept(
+                ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:decontamination_trades")),
+                PotionGameTests::decontaminationTrades);
         });
         net.minecraft.gametest.Main.main(args);
+    }
+
+    private static void decontaminationTrades(GameTestHelper test) {
+        var level = test.getLevel();
+        var server = level.getServer();
+        var source = server.createCommandSourceStack().withLevel(level);
+        var registry = level.registryAccess().lookupOrThrow(Registries.VILLAGER_TRADE);
+        var sets = level.registryAccess().lookupOrThrow(Registries.TRADE_SET);
+        var cleric = new net.minecraft.world.entity.npc.villager.Villager(EntityTypes.VILLAGER, level);
+        cleric.setVillagerData(cleric.getVillagerData().withProfession(level.registryAccess(),
+            net.minecraft.world.entity.npc.villager.VillagerProfession.CLERIC).withLevel(1));
+        var trader = new net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader(EntityTypes.WANDERING_TRADER, level);
+        var pos = new BlockPos(16, 100, 8);
+        level.setBlockAndUpdate(pos, Blocks.CHEST.defaultBlockState());
+        var samples = (Container) level.getBlockEntity(pos);
+        String[] trades = {"cleric/decontamination_powder", "wandering_trader/decontamination_powder",
+            "wandering_trader/decontamination_potion"};
+        String[] pools = {"cleric/level_1", "wandering_trader/uncommon", "wandering_trader/uncommon"};
+        String[] loot = {"decontamination_powder", "decontamination_powder", "decont_drinkable"};
+        int[] prices = {10, 15, 20};
+        for (int i = 0; i < trades.length; i++) {
+            var definition = registry.getOrThrow(ResourceKey.create(Registries.VILLAGER_TRADE,
+                Identifier.parse("sr:" + trades[i])));
+            var pool = sets.getOrThrow(ResourceKey.create(Registries.TRADE_SET,
+                Identifier.parse("minecraft:" + pools[i]))).value();
+            test.assertTrue(pool.trades().contains(definition), "Include " + trades[i] + " in the native trade pool");
+            test.assertTrue(pool.trades().stream().anyMatch(holder -> holder.unwrapKey().orElseThrow()
+                .identifier().getNamespace().equals("minecraft")), "Preserve vanilla trades in " + pools[i]);
+            var merchant = i == 0 ? cleric : trader;
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, merchant)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, merchant.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED,
+                    net.minecraft.util.Unit.INSTANCE)
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.VILLAGER_TRADE);
+            var context = new net.minecraft.world.level.storage.loot.LootContext.Builder(params)
+                .create(java.util.Optional.empty());
+            var offer = definition.value().getOffer(context);
+            test.assertTrue(offer != null, "Generate a native merchant offer for " + trades[i]);
+            test.assertTrue(offer.getBaseCostA().is(Items.EMERALD), "Charge emeralds for " + trades[i]);
+            test.assertValueEqual(offer.getBaseCostA().getCount(), prices[i], "Correct base price for " + trades[i]);
+            test.assertTrue(offer.getCostB().isEmpty(), "No second ingredient required for " + trades[i]);
+            server.getCommands().performPrefixedCommand(source,
+                "loot replace block 16 100 8 container." + i + " loot sr:" + loot[i]);
+            test.assertTrue(ItemStack.isSameItemSameComponents(offer.getResult(), samples.getItem(i)),
+                "Purchased item must match the working loot item, including brewing signature: " + trades[i]);
+            test.assertValueEqual(offer.getResult().getCount(), 1, "Sell one item per purchase");
+            test.assertFalse(offer.satisfiedBy(new ItemStack(Items.EMERALD, prices[i] - 1), ItemStack.EMPTY),
+                "Reject insufficient payment for " + trades[i]);
+            var payment = new ItemStack(Items.EMERALD, prices[i]);
+            test.assertTrue(offer.take(payment, ItemStack.EMPTY), "Accept the exact payment for " + trades[i]);
+            test.assertTrue(payment.isEmpty(), "Consume the payment for " + trades[i]);
+        }
+        test.assertValueEqual(cleric.getOffers().size(), 2, "Novice clerics still choose two offers");
+        test.assertValueEqual(trader.getOffers().size(), 9, "Wandering traders retain all three native offer groups");
+        // Exercise the same fresh-cleric summon command used for manual testing.
+        for (int i = 0; i < 30; i++) {
+            server.getCommands().performPrefixedCommand(source,
+                "summon minecraft:villager 16 101 8 {NoAI:1b,PersistenceRequired:1b,Tags:[\"sr_validation_trade\"],"
+                + "VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:cleric\",level:1}}");
+        }
+        var summoned = level.getEntities(EntityTypes.VILLAGER,
+            villager -> villager.entityTags().contains("sr_validation_trade"));
+        test.assertValueEqual(summoned.size(), 30, "The manual test command must summon fresh villagers");
+        int powderSellers = 0;
+        for (var villager : summoned) {
+            test.assertTrue(villager.getVillagerData().profession().is(
+                net.minecraft.world.entity.npc.villager.VillagerProfession.CLERIC), "The summoned villager must be a cleric");
+            var offers = villager.getOffers();
+            test.assertValueEqual(offers.size(), 2, "Freshly summoned novice clerics must generate two offers");
+            for (var offer : offers) {
+                if (ItemStack.isSameItemSameComponents(offer.getResult(), samples.getItem(0))) {
+                    test.assertValueEqual(offer.getBaseCostA().getCount(), 10, "Naturally selected powder costs ten emeralds");
+                    powderSellers++;
+                }
+            }
+            villager.discard();
+        }
+        // Report the random sample rather than asserting a flaky frequency threshold.
+        System.out.println("SR_TRADE_SAMPLE: " + powderSellers + " of 30 fresh novice clerics offered powder");
+        test.succeed();
     }
 
     private static Identifier radiationBarId(ServerPlayer player) {
