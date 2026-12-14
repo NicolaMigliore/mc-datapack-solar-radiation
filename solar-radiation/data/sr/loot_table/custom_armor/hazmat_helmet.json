@@ -16,7 +16,7 @@
                 "asset_id": "sr:hazmat_suit"
               },
               "minecraft:custom_name": {
-                "text": "Hazmat Helmet",
+                "translate": "custom_armor.sr.hazmat_boots.name",
                 "color": "#ffd22c"
               },
               "custom_data": {
@@ -28,8 +28,8 @@
                 ]
               },
               "lore": [
-                "Part of the hazmat suit set.",
-                "If complete, the suit will protect from radiation."
+                {"translate": "custom_armor.sr.hazmat_boots.lore.1"},
+                {"translate": "custom_armor.sr.hazmat_boots.lore.2"}
               ]
             }
           }

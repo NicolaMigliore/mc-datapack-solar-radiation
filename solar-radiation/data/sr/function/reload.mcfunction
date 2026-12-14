@@ -11,7 +11,8 @@
 #####################################################################
 
 # Init message
-tellraw @a [{"text":"Solar Radiation Datapack reloading...", "color":"#77AAAA"}]
+#tellraw @a [{"text":"Solar Radiation Datapack reloading...", "color":"#77AAAA"}]
+tellraw @a [{"translate":"text.sr.reloading", "color":"#77AAAA"}]
 
 # function sr:uninstall
 # # function sr:init

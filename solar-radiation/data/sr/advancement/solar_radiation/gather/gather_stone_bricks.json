@@ -3,8 +3,8 @@
       "icon": {
         "id": "minecraft:stone_bricks"
       },
-      "title": "Just another block in the wall",
-      "description": "Collect 5 stacks of stone bricks",
+      "title": {"translate": "title.sr.gather_stone_bricks"},
+      "description": {"translate": "description.sr.gather_stone_bricks"},
       "frame": "task",
       "show_toast": true,
       "announce_to_chat": true,

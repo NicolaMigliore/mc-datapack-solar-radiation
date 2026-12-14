@@ -8,8 +8,8 @@
       "icon": {
         "id": "minecraft:milk_bucket"
       },
-      "title": "Got rads?",
-      "description": "Use a bucket of milk to reduce radiation poisoning",
+      "title": {"translate": "title.sr.got_rads"},
+      "description": {"translate": "description.sr.got_rads"},
       "frame": "task",
       "show_toast": true,
       "announce_to_chat": true,

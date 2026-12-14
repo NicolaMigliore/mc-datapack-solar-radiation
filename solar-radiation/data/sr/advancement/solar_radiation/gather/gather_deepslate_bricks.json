@@ -3,8 +3,8 @@
       "icon": {
         "id": "minecraft:deepslate_bricks"
       },
-      "title": "Deep crate",
-      "description": "Collect 5 stacks of deepslate bricks",
+      "title": {"translate": "title.sr.gather_deepslate_bricks"},
+      "description": {"translate": "description.sr.gather_deepslate_bricks"},
       "frame": "task",
       "show_toast": true,
       "announce_to_chat": true,

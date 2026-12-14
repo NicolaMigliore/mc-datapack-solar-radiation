@@ -3,8 +3,8 @@
       "icon": {
         "id": "minecraft:stone"
       },
-      "title": "Take cover!",
-      "description": "Keep solid blocks above your head",
+      "title": {"translate": "title.sr.take_over"},
+      "description": {"translate": "description.sr.take_over"},
       "frame": "task",
       "show_toast": true,
       "announce_to_chat": true,
@@ -18,4 +18,3 @@
     },
     "sends_telemetry_event": false
   }
-  

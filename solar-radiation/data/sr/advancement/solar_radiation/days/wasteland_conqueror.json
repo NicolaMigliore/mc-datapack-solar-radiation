@@ -3,8 +3,8 @@
       "icon": {
         "id": "minecraft:netherite_block"
       },
-      "title": "Wasteland Conqueror",
-      "description": "Survive 100 days in the radiation wasteland",
+      "title": {"translate": "title.sr.wasteland_conqueror"},
+      "description": {"translate": "description.sr.wasteland_conqueror"},
       "frame": "challenge",
       "hidden": false,
       "show_toast": true,
@@ -17,4 +17,3 @@
       }
     }
   }
-  

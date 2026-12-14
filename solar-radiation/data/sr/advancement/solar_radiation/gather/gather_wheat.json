@@ -3,8 +3,8 @@
     "icon": {
       "id": "minecraft:wheat"
     },
-    "title": "Get that grain",
-    "description": "Collect a stack of hay blocks",
+    "title": {"translate": "title.sr.gather_wheat"},
+    "description": {"translate": "description.sr.gather_wheat"},
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,

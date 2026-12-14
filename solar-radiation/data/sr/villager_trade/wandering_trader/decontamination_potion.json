@@ -8,7 +8,7 @@
     "count": 1,
     "components": {
       "minecraft:custom_name": {
-        "text": "Potion of Decontamination",
+        "translate": "text.sr.decontamination_potion.1",
         "italic": false,
         "color": "aqua"
       },
@@ -17,12 +17,12 @@
       },
       "minecraft:lore": [
         {
-          "text": "Clears radiation contamination.",
+          "translate": "text.sr.decontamination_potion.2",
           "italic": false,
           "color": "gray"
         },
         {
-          "text": "Existing symptoms take time to fade.",
+          "translate": "text.sr.decontamination_potion.3",
           "italic": false,
           "color": "gray"
         }

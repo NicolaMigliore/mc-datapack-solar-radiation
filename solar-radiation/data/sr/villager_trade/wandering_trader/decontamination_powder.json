@@ -14,7 +14,7 @@
         ]
       },
       "minecraft:custom_name": {
-        "text": "Decontamination Powder",
+        "translate": "text.sr.decontamination_powder.1",
         "italic": false,
         "color": "aqua"
       },
@@ -23,12 +23,12 @@
       },
       "minecraft:lore": [
         {
-          "text": "Brew with a Potion of Weakness.",
+          "translate": "text.sr.decontamination_powder.2",
           "italic": false,
           "color": "gray"
         },
         {
-          "text": "Stabilize the result with bone meal.",
+          "translate": "text.sr.decontamination_powder.3",
           "italic": false,
           "color": "gray"
         }

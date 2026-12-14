@@ -3,8 +3,8 @@
       "icon": {
         "id": "minecraft:golden_apple"
       },
-      "title": "Ready for anything",
-      "description": "Collect 10 golden apples",
+      "title": {"translate": "title.sr.gather_golden_apple"},
+      "description": {"translate": "description.sr.gather_golden_apple"},
       "frame": "goal",
       "show_toast": true,
       "announce_to_chat": true,

@@ -1,4 +1,4 @@
-$bossbar add sr:radiation/$(a)_$(b)_$(c)_$(d) {"text":"\u2622 Radiation Levels \u2622","color":"green"}
+$bossbar add sr:radiation/$(a)_$(b)_$(c)_$(d) {"translate":"text.sr.radbar.2","color":"green"}
 $bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) max 180
 $bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) style notched_6
 $bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) color green

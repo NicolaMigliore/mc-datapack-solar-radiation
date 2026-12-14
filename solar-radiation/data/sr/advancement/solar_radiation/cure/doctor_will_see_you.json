@@ -20,8 +20,8 @@
         }
       }
     },
-    "title": "The doctor will see you now",
-    "description": "Cure all radiation using a decontamination potion",
+    "title": {"translate": "title.sr.doctor_will_see_you"},
+    "description": {"translate": "description.sr.doctor_will_see_you"},
     "show_toast": true,
     "announce_to_chat": true,
     "frame": "goal"

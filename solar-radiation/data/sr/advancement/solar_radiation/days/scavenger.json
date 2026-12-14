@@ -3,8 +3,8 @@
     "icon": {
       "id": "minecraft:lapis_block"
     },
-    "title": "Scavenger Extraordinaire",
-    "description": "Survive 20 days in the radiation wasteland",
+    "title": {"translate": "title.sr.scavenger"},
+    "description": {"translate": "description.sr.scavenger"},
     "frame": "goal",
     "hidden": false,
     "show_toast": true,

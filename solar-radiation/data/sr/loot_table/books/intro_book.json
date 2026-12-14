@@ -16,7 +16,7 @@
                     [
                       "",
                       {
-                        "text": "Welcome to Solar Radiation!",
+                        "translate": "books.intro_book.1",
                         "bold": true,
                         "color": "gold"
                       },
@@ -25,54 +25,54 @@
                         "color": "black"
                       },
                       {
-                        "text": "You find yourself in a post apocalyptic world. The planet has moved closer to the sun, the earth's atmosphere has thinned and with it, the protection it provided. Solar radiation is poisonous and can lead to death.",
+                        "translate": "books.intro_book.2",
                         "color": "dark_gray"
                       }
                     ],
                     [
                       "",
                       {
-                        "text": "- How to survive?",
+                        "translate": "books.intro_book.3",
                         "bold": true,
                         "color": "dark_gray"
                       },
                       {
-                        "text": "\nTo survive in this new world you will have to avoid the sun as much as possible. Live underground or in shelters and only venture out at night.\nIf you must go out during the day, you will want to craft a full hazmat suit to protect yourself.",
+                        "translate": "books.intro_book.4",
                         "color": "dark_gray"
                       }
                     ],
                     [
                       "",
                       {
-                        "text": "- Hints",
+                        "translate": "books.intro_book.5",
                         "bold": true,
                         "color": "dark_gray"
                       },
                       {
-                        "text": "\n1) Solar radiation will go through some matter. Always have at least 3 solid blocks above your head to avoid radiation.\n\n2) Monitor your radiation levels. If they get too high you will start to get radiation poisoning.",
+                        "translate": "books.intro_book.6",
                         "color": "dark_gray"
                       }
                     ],
                     [
                       {
-                        "text": "3) To clear radiation poisoning, get out from under the sun. Milk can also help lower your contamination level.\n\n4) Wearing a hazmat suit can mean the differece between life and a painful demise. so crafting a full suit should be your priority.",
+                        "translate": "books.intro_book.7",
                         "color": "dark_gray"
                       }
                     ],
                     [
                       {
-                        "text": "5) Caves offer good cover, but later on you may want to invest in a bunker or some other shelter.\n\n6) Radiation can radiate. I know, that's amazing!\nStay away from other players when you are contaminated.",
+                        "translate": "books.intro_book.8",
                         "color": "dark_gray"
                       }
                     ],
                     [
                       {
-                        "text": "7) Animals seem immune to direct solar radiation. However, second-hand radiation may be a different story for most animals.",
+                        "translate": "books.intro_book.9",
                         "color": "dark_gray"
                       }
                     ]
                   ],
-                  "title": "Welcome to Solar Radiation",
+                  "title": "Solar Radiation",
                   "author": "Elfamir"
                 },
                 "custom_model_data": {
@@ -85,9 +85,9 @@
             },
             {
               "lore": [
-                [
-                  "Introduction and helpful tips"
-                ]
+                {
+                  "translate": "books.intro_book.lore"
+                }
               ],
               "mode": "append",
               "type": "minecraft:set_lore"

@@ -20,7 +20,7 @@
         "asset_id": "sr:hazmat_suit"
       },
       "minecraft:custom_name": {
-        "text": "Hazmat Chestplate",
+        "translate": "item.sr.hazmat_chestplate.name",
         "color": "#ffd22c"
       },
       "custom_data": {
@@ -32,8 +32,8 @@
         ]
       },
       "lore": [
-        "Part of the hazmat suit set.",
-        "If complete, the suit will protect from radiation."
+        {"translate": "item.sr.hazmat.lore.1"},
+        {"translate": "item.sr.hazmat.lore.2"}
       ]
     },
     "count": 1

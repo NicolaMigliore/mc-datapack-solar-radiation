@@ -1,7 +1,7 @@
 {
   "display": {
-    "title": "Solar Radiation",
-    "description": "Survive in an unforgiving radiated wasteland",
+    "title": {"translate": "title.sr.root"},
+    "description": {"translate": "description.sr.root"},
     "icon": {
       "id": "minecraft:sunflower",
       "components": {

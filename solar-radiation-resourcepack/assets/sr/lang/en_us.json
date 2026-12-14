@@ -1,0 +1,162 @@
+{
+    "text.sr.initialized": "Solar Radiation Datapack initialized.\nTo restart datapack, run the comand \"/function sr:restart_datapack\"",
+    "text.sr.installed": "Solar Radiation Datapack installed.",
+	"text.sr.reloading": "Solar Radiation Datapack reloading...",
+
+    "text.sr.radbar.1": "\u2622 Radiation Levels \u2622 \u2191 Rising",
+    "text.sr.radbar.2": "\u2622 Radiation Levels \u2622",
+    "text.sr.radbar.3": "\u2622 Radiation Levels \u2622 \u2193 Recovering",
+
+
+
+
+
+
+    "item.sr.hazmat_helmet.name": "Hazmat Helmet",
+    "item.sr.hazmat_chestplate.name": "Hazmat Chestplate",
+    "item.sr.hazmat_leggings.name": "Hazmat Leggings",
+    "item.sr.hazmat_boots.name": "Hazmat Boots",
+
+    "item.sr.hazmat.lore.1": "Part of the hazmat suit set.",
+    "item.sr.hazmat.lore.2": "If complete, the suit will protect from radiation.",
+
+
+    
+    
+
+
+    "item.sr.decontamination_potion.name": "Potion of Decontamination",
+    "item.sr.decontamination_potion.lore.1": "Clears radiation contamination.",
+    "item.sr.decontamination_potion.lore.2": "Existing symptoms take time to fade.",
+
+    "item.sr.splash_decontamination_potion.name": "Splash Potion of Decontamination",
+    "item.sr.splash_decontamination_potion.lore.1": "Throw to clear radiation contamination.",
+    "item.sr.splash_decontamination_potion.lore.2": "Existing symptoms take time to fade.",
+
+    "item.sr.decontamination_powder.name": "Decontamination Powder",
+    "item.sr.decontamination_powder.lore.1": "Brew with a Potion of Weakness.",
+    "item.sr.decontamination_powder.lore.2": "Stabilize the result with bone meal.",
+
+
+    "item.sr.unstable_copper_solution.name": "Unstable Decontamination Potion",
+    "item.sr.unstable_copper_solution.lore.1": "Drinking adds 30 radiation and causes nausea.",
+    "item.sr.unstable_copper_solution.lore.2": "Brew with bone meal to stabilize.",
+
+
+
+	"title.sr.root": "Solar Radiation",
+	"description.sr.root": "Survive in an unforgiving radiated wasteland",
+
+    "title.sr.suit_up": "Suit up!",
+	"description.sr.suit_up": "Dress to impress... and survive",
+	
+    "title.sr.take_over": "Take cover!",
+	"description.sr.take_over": "Keep solid blocks above your head",
+	
+    "title.sr.doctor_will_see_you": "The doctor will see you now",
+	"description.sr.doctor_will_see_you": "Cure all radiation using a decontamination potion",
+	
+    "title.sr.got_rads": "Got rads?",
+	"description.sr.got_rads": "Use a bucket of milk to reduce radiation poisoning",
+	
+    "title.sr.powder_my_nose": "Let me just powder my nose",
+	"description.sr.powder_my_nose": "Craft Decontamination Powder",
+	
+    "title.sr.rad_remover": "Rad remover",
+	"description.sr.rad_remover": "Stabilize a Potion of Decontamination",
+	
+    "title.sr.survive_the_Sun": "Survive the Sun",
+	"description.sr.survive_the_Sun": "Use a totem to survive the radiations",
+	
+    "title.sr.unstable_decontamination": "Handle with care",
+	"description.sr.unstable_decontamination": "Brew an Unstable Decontamination Potion",
+	
+    "title.sr.radiation_rookie": "Radiation Rookie",
+	"description.sr.radiation_rookie": "Survive 5 days in the radiation wasteland",
+	
+    "title.sr.radiation_tamer": "Radiation Tamer",
+	"description.sr.radiation_tamer": "Survive 50 days in the radiation wasteland",
+	
+    "title.sr.scavenger": "Scavenger Extraordinaire",
+	"description.sr.scavenger": "Survive 20 days in the radiation wasteland",
+	
+    "title.sr.wasteland_conqueror": "Wasteland Conqueror",
+	"description.sr.wasteland_conqueror": "Survive 100 days in the radiation wasteland",
+	
+    "title.sr.gather_cobblestone": "Stone stacker",
+	"description.sr.gather_cobblestone": "Collect 10 stacks of cobblestone",
+	
+    "title.sr.gather_deepslate_bricks": "Deep crate",
+	"description.sr.gather_deepslate_bricks": "Collect 5 stacks of deepslate bricks",
+	
+    "title.sr.gather_logs": "Time to prep",
+	"description.sr.gather_logs": "Collect a stack of logs",
+	
+    "title.sr.gather_golden_apple": "Ready for anything",
+	"description.sr.gather_golden_apple": "Collect 10 golden apples",
+	
+    "title.sr.gather_stone_bricks": "Just another block in the wall",
+	"description.sr.gather_stone_bricks": "Collect 5 stacks of stone bricks",
+	
+    "title.sr.gather_wheat": "Get that grain",
+	"description.sr.gather_wheat": "Collect a stack of hay blocks",
+	
+    "title.sr.start_outfit": "Start of an outfit",
+	"description.sr.start_outfit": "Start a new fashion trend",
+
+
+
+
+
+
+    "books.decont_for_dummies.1": "Decontamination\nfor Dummies\n\n",
+    "books.decont_for_dummies.2": "A survivor's guide\nto brewing the cure in four steps.\n\nBy Elfamir",
+    "books.decont_for_dummies.3": "CONTENTS\n\n",
+    "books.decont_for_dummies.4": "Supplies",
+    "books.decont_for_dummies.5": "Crafting powder",
+    "books.decont_for_dummies.6": "1. Weakness",
+    "books.decont_for_dummies.7": "2. Unstable potion",
+    "books.decont_for_dummies.8": "Do not drink!",
+    "books.decont_for_dummies.9": "3. Stabilization",
+    "books.decont_for_dummies.10": "4. Splash potion",
+    "books.decont_for_dummies.11": "Using the cure",
+    "books.decont_for_dummies.12": "Staying safe",
+    "books.decont_for_dummies.13": "Quick reference",
+    "books.decont_for_dummies.14": "Supplies\n\n",
+    "books.decont_for_dummies.15": "For one batch:\n\n1 fermented eye\n1 raw copper\n1 spider eye\n1 bone meal\n\nFuel: blaze powder\nOptional: gunpowder.",
+    "books.decont_for_dummies.16": "Crafting powder\n\n",
+    "books.decont_for_dummies.17": "Raw Copper\n+ Spider Eye\n= Decontamination\nPowder\n\nCombine them in a\ncrafting grid.\n\nOne powder treats\nup to three bottles.",
+    "books.decont_for_dummies.18": "1. Weakness\n\n",
+    "books.decont_for_dummies.19": "Water Bottle\n+ Fermented Spider\nEye\n= Potion of\nWeakness",
+    "books.decont_for_dummies.20": "2. Unstable\n\n",
+    "books.decont_for_dummies.21": "Potion of Weakness\n+ Decontamination\nPowder\n= Unstable\nDecontamination\nPotion\n\nAdd the powder and\nlet it brew.\n\nYou are not done yet.",
+    "books.decont_for_dummies.22": "DO NOT DRINK!\n\n",
+    "books.decont_for_dummies.23": "Unstable potions are known to cause more harm than good.\n\n Severe nausea has been reported in the past.\n\n\nAdd bone meal\nbefore drinking.",
+    "books.decont_for_dummies.24": "3. Stabilization\n\n",
+    "books.decont_for_dummies.25": "Unstable\nDecontamination\nPotion\n+ Bone Meal\n= Potion of\nDecontamination\n\nAdd bone meal and\nwatch it bubble.\n\nGreen means ready!",
+    "books.decont_for_dummies.26": "4. Splash\n\n",
+    "books.decont_for_dummies.27": "Potion of\nDecontamination\n+ Gunpowder\n= Splash Potion of\nDecontamination\n\nOptional: add\ngunpowder to make a\nthrowable cure.\n\nFor players and\nanimals.",
+    "books.decont_for_dummies.28": "Using the cure\n\n",
+    "books.decont_for_dummies.29": "Drink the green\ncure to clear your\nradiation.\n\nSplash the cure at\na creature's feet\nto treat it.\n\nSymptoms can take\ntime to fade.",
+    "books.decont_for_dummies.30": "Staying safe\n\n",
+    "books.decont_for_dummies.31": "Find shelter before\ntreatment. Sunlight\ncan contaminate you\nagain.\n\nAn intact hazmat\nsuit protects you\noutside.\n\nNever drink the\nunstable potion.",
+    "books.decont_for_dummies.32": "Quick reference\n\n",
+    "books.decont_for_dummies.33": "Copper + spider eye\n= Powder\nWater + fermented\neye = Weakness\n\nWeakness + powder\n= Unstable potion\n\nUnstable + bone meal\n= Decontamination\nCure + gunpowder\n= Splash cure",
+
+    "books.decont_for_dummies.lore.1": "Recipes and information for",
+    "books.decont_for_dummies.lore.1": "all your decontamination needs",
+
+
+
+    "books.intro_book.1": "Welcome to Solar Radiation!",
+    "books.intro_book.2": "You find yourself in a post apocalyptic world. The planet has moved closer to the sun, the earth's atmosphere has thinned and with it, the protection it provided. Solar radiation is poisonous and can lead to death.",
+    "books.intro_book.3": "- How to survive?",
+    "books.intro_book.4": "\nTo survive in this new world you will have to avoid the sun as much as possible. Live underground or in shelters and only venture out at night.\nIf you must go out during the day, you will want to craft a full hazmat suit to protect yourself.",
+    "books.intro_book.5": "- Hints",
+    "books.intro_book.6": "\n1) Solar radiation will go through some matter. Always have at least 3 solid blocks above your head to avoid radiation.\n\n2) Monitor your radiation levels. If they get too high you will start to get radiation poisoning.",
+    "books.intro_book.7": "3) To clear radiation poisoning, get out from under the sun. Milk can also help lower your contamination level.\n\n4) Wearing a hazmat suit can mean the differece between life and a painful demise. so crafting a full suit should be your priority.",
+    "books.intro_book.8": "5) Caves offer good cover, but later on you may want to invest in a bunker or some other shelter.\n\n6) Radiation can radiate. I know, that's amazing!\nStay away from other players when you are contaminated.",
+    "books.intro_book.9": "7) Animals seem immune to direct solar radiation. However, second-hand radiation may be a different story for most animals.",
+	
+    "books.intro_book.lore": "Introduction and helpful tips"
+}

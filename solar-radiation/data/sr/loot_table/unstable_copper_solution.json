@@ -11,7 +11,7 @@
             "type": "minecraft:set_components",
             "components": {
               "minecraft:custom_name": {
-                "text": "Unstable Decontamination Potion",
+                "translate": "item.sr.unstable_copper_solution.name",
                 "italic": false,
                 "color": "#cd7f32"
               },
@@ -20,12 +20,12 @@
               },
               "minecraft:lore": [
                 {
-                  "text": "Drinking adds 30 radiation and causes nausea.",
+                  "translate": "item.sr.unstable_copper_solution.lore.1",
                   "italic": false,
                   "color": "gray"
                 },
                 {
-                  "text": "Brew with bone meal to stabilize.",
+                  "translate": "item.sr.unstable_copper_solution.lore.2",
                   "italic": false,
                   "color": "gray"
                 }

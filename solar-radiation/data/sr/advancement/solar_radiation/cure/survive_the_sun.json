@@ -8,8 +8,8 @@
     "icon": {
       "id": "minecraft:totem_of_undying"
     },
-    "title": "Survive the Sun",
-    "description": "Use a totem to survive the radiations",
+    "title": {"translate": "title.sr.survive_the_Sun"},
+    "description": {"translate": "description.sr.survive_the_Sun"},
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,

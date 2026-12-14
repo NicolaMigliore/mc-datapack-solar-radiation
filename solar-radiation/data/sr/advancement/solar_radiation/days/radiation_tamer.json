@@ -3,8 +3,8 @@
     "icon": {
       "id": "minecraft:diamond_block"
     },
-    "title": "Radiation Tamer",
-    "description": "Survive 50 days in the radiation wasteland",
+    "title": {"translate": "title.sr.radiation_tamer"},
+    "description": {"translate": "description.sr.radiation_tamer"},
     "frame": "challenge",
     "hidden": false,
     "show_toast": true,

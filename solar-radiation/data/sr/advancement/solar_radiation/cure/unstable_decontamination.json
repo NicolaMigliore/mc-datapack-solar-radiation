@@ -15,8 +15,8 @@
         }
       }
     },
-    "title": "Handle with care",
-    "description": "Brew an Unstable Decontamination Potion"
+    "title": {"translate": "title.sr.unstable_decontamination"},
+    "description": {"translate": "description.sr.unstable_decontamination"}
   },
   "criteria": {
     "requirement": {
