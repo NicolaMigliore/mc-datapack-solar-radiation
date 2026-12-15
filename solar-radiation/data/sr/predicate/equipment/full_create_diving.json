@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "equipment": {
+      "head": {
+        "items": [
+          "create:copper_diving_helmet",
+          "create:netherite_diving_helmet"
+        ]
+      },
+      "chest": {
+        "items": [
+          "create:copper_backtank",
+          "create:netherite_backtank"
+        ]
+      },
+      "legs": {
+        "items": [
+          "minecraft:copper_leggings",
+          "minecraft:netherite_leggings"
+        ]
+      },
+      "feet": {
+        "items": [
+          "create:copper_diving_boots",
+          "create:netherite_diving_boots"
+        ]
+      }
+    }
+  }
+}
