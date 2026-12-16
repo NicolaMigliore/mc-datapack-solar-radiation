@@ -21,14 +21,17 @@ def main():
     resource_version = re.search(r"Solar Radiation Resource Pack (\d+\.\d+\.\d+)", resource_meta["pack"]["description"])[1]
     if resource_version != version:
         raise SystemExit("Datapack and resource pack versions must match.")
+    minecraft = validation["minecraft"]
+    if minecraft != "26.4":
+        raise SystemExit("The builder requires Minecraft 26.4 validation.")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     checksums = []
     for folder in ("solar-radiation", "solar-radiation-resourcepack"):
-        target = dist / f"{folder}_{version}_mc_26.3.zip"
+        target = dist / f"{folder}_{version}_mc_{minecraft}.zip"
         entries = {path.relative_to(ROOT / folder).as_posix(): path.read_bytes()
                    for path in (ROOT / folder).rglob("*") if path.is_file()}
-        for name in ("README.md", "LICENSE", "CHANGELOG.md", "docs/TRANSLATIONS.md"):
+        for name in ("README.md", "LICENSE", "CHANGELOG.md", "docs/TRANSLATIONS.md", "docs/COMPATIBILITY-26.4.md"):
             entries[name] = (ROOT / name).read_bytes()
         with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for name, content in sorted(entries.items()):

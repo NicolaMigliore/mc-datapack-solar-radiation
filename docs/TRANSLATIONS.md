@@ -1,4 +1,4 @@
-# Translation support for Minecraft 26.3
+# Translation support
 
 The translation framework started in [PR #2](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/pull/2). Its contributor's commits and Russian translations are preserved. English is complete; Russian remains in progress. The framework is included in version 2.0.1 for Minecraft 26.3. Russian wording can be completed in follow-up translation PRs.
 
@@ -15,11 +15,11 @@ If English text changes, update its `fallback` everywhere the key is used in the
 ## Validation and local test ZIPs
 
 ```powershell
-python scripts/validate.py --server-jar C:/path/server.jar --client-jar C:/path/.minecraft/versions/26.3/26.3.jar
+python scripts/validate.py --server-jar C:/path/server.jar --client-jar C:/path/.minecraft/versions/26.4/26.4.jar
 python scripts/build_test.py --validation C:/path/printed-by-validator/validation.json
 ```
 
-Requires a Java 25 JDK and the official bundled 26.3 server. The installed client argument additionally checks post-effect codecs and shader compilation. Validation runs in a new temporary world and reports 11 scenarios, including English fallback, actual item names, crafted/loot powder equality, English/Russian component rendering, and book translation after native server page resolution. Existing tests cover armor, merchant item equality, brewing, radiation, multiplayer, dimensions, and death cleanup.
+Requires a Java 25 JDK and the official bundled 26.4 server. The installed client argument additionally checks post-effect codecs and shader compilation. Validation runs in a new temporary world and reports 12 scenarios, including English fallback, actual item names, crafted/loot powder equality, English/Russian component rendering, and book translation after native server page resolution. Existing tests cover armor, merchant item equality, brewing, radiation, multiplayer, dimensions, death cleanup, and clean/contaminated totem use.
 
 The builder checks the validated pack fingerprint and rebuilds both versioned ZIPs under `dist/`, with checksums and validation metadata. It keeps the current version and does not publish or replace GitHub release assets. Update both client and server packs together.
 

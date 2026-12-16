@@ -1,4 +1,4 @@
-"""Validate with a Java 25 JDK and an official Minecraft 26.3 server JAR.
+"""Validate with a Java 25 JDK and an official Minecraft 26.4 server JAR.
 
 Usage: python scripts/validate.py --server-jar /path/to/server.jar
 All Minecraft output, packs, and world data stay in a new temporary directory.
@@ -98,6 +98,9 @@ def validate_files():
     functions = ROOT / "solar-radiation/data/sr/function"
     known = {"sr:" + p.relative_to(functions).with_suffix("").as_posix()
              for p in functions.rglob("*.mcfunction")}
+    advancement_root = ROOT / "solar-radiation/data/sr/advancement"
+    advancements = {"sr:" + p.relative_to(advancement_root).with_suffix("").as_posix()
+                    for p in advancement_root.rglob("*.json")}
     for path in functions.rglob("*.mcfunction"):
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.lstrip().startswith("#"):
@@ -105,6 +108,9 @@ def validate_files():
             for name in re.findall(r"\bfunction\s+([a-z0-9_.-]+:[a-z0-9_./-]+)", line):
                 if name not in known:
                     raise ValueError(f"Missing function {name} in {path}")
+            for name in re.findall(r"\badvancement\s+(?:grant|revoke)\s+\S+\s+(?:only|from|through|until)\s+(sr:[a-z0-9_./-]+)(?=\s|$)", line):
+                if name not in advancements:
+                    raise ValueError(f"Missing advancement {name} in {path}")
     assets = ROOT / "solar-radiation-resourcepack/assets/sr"
     for path in (assets / "items").glob("*.json"):
         model = json.loads(path.read_text())["model"]["model"].split(":")[1]
@@ -146,8 +152,12 @@ def create_tests(packs):
     pack = packs / "sr-validation"
     write_json(pack / "pack.mcmeta", {"pack": {
         "description": "Solar Radiation integration tests",
-        "min_format": [121, 0], "max_format": [121, 0]}})
+        "min_format": [129, 0], "max_format": [129, 0]}})
     data = pack / "data/sr_validation"
+    write_json(data / "test_instance/totem_advancement.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:totem_advancement", "max_ticks": 60,
+        "setup_ticks": 120, "structure": "minecraft:empty"})
     write_json(data / "test_instance/translations.json", {
         "type": "minecraft:function", "environment": "sr_validation:smoke",
         "function": "sr_validation:translations", "max_ticks": 60,
@@ -301,14 +311,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server-jar", required=True, type=Path)
     parser.add_argument("--client-jar", type=Path,
-                        help="Optional installed 26.3 client JAR: validate post-effect codecs and compile shaders")
+                        help="Optional installed 26.4 client JAR: validate post-effect codecs and compile shaders")
     args = parser.parse_args()
     server = args.server_jar.resolve()
     with zipfile.ZipFile(server) as jar:
         if "META-INF/versions.list" not in jar.namelist():
             raise ValueError("Use the official bundled server.jar")
-        if "26.3" not in jar.read("META-INF/versions.list").decode():
-            raise ValueError("The smoke tests require the Minecraft 26.3 server")
+        if jar.read("META-INF/versions.list").decode().strip().split("\t")[1] != "26.4":
+            raise ValueError("The smoke tests require the Minecraft 26.4 server")
     validate_files()
     tested_fingerprint = pack_fingerprint()
     # The GameTest runner replaces its universe path. Always give it a fresh
@@ -349,19 +359,19 @@ def main():
                 "sr_validation:hazmat_equipment", "sr_validation:radiation_visuals",
                 "sr_validation:radiation_death", "sr_validation:multiplayer_radbar",
                 "sr_validation:decontamination_trades", "sr_validation:exposure",
-                "sr_validation:radiation_dimensions", "sr_validation:translations"}
+                "sr_validation:radiation_dimensions", "sr_validation:translations", "sr_validation:totem_advancement"}
     tests_passed = (len(cases) == len(expected) and {case.get("name") for case in cases} == expected
                     and all(case.find("failure") is None and case.find("error") is None for case in cases))
     if result.returncode or problems or "SR_VALIDATION_COMPLETE" not in log or not tests_passed:
         print("\n".join(problems) or log[-6000:])
         raise SystemExit(f"Validation failed; see {work / 'output.log'}")
-    print("Minecraft 26.3 loaded the datapack without errors; all smoke checks passed.")
+    print("Minecraft 26.4 loaded the datapack without errors; all smoke checks passed.")
     if args.client_jar:
         validate_client_shaders(args.client_jar.resolve(), work)
     if pack_fingerprint() != tested_fingerprint:
         raise SystemExit("Pack files changed during validation; rerun before building.")
     write_json(work / "validation.json", {
-        "passed": True, "minecraft": "26.3", "pack_sha256": tested_fingerprint,
+        "passed": True, "minecraft": "26.4", "pack_sha256": tested_fingerprint,
         "tests_passed": len(cases), "client_codecs_and_shaders": bool(args.client_jar),
         "server_log": str(work / "output.log"), "report": str(report),
         "client_visuals": "Require an in-game check; headless validation does not render the UI."})
@@ -371,8 +381,8 @@ def validate_client_shaders(client, work):
     # Use the installed client's codec, shaderc compiler, and libraries. No
     # client window is opened; this checks compilation, not in-game appearance.
     metadata = json.loads(client.with_suffix(".json").read_text(encoding="utf-8"))
-    if metadata["id"] != "26.3":
-        raise ValueError("Use an installed Minecraft 26.3 client")
+    if metadata["id"] != "26.4":
+        raise ValueError("Use an installed Minecraft 26.4 client")
     library_root = client.parent.parent.parent / "libraries"
     classpath = [str(client)]
     native_classifier = {"nt": "natives-windows"}.get(os.name, "natives-linux")

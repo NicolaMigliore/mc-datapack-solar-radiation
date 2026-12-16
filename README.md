@@ -1,7 +1,9 @@
 # mc-datapack-solar-radiation
 Solar Radiation Datapack. Add a layer of challenge to minecraft survival, by making the sun dangerous for the player.
 
-**Version 2.0.1** for **Minecraft Java Edition 26.3**. Use version 2.0.1 of both the datapack and companion resource pack.
+**Version 2.0.2** for **Minecraft Java Edition 26.4**. Use version 2.0.2 of both the datapack and companion resource pack.
+
+For Minecraft 26.3, use the previous [2.0.1 release](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/releases/tag/v2.0.1).
 
 Version 2.0.1 adds translation support from [PR #2](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/pull/2), with complete English keys and Russian translations in progress. Missing translations fall back to English. See the [changelog](CHANGELOG.md) and [translation contribution notes and in-game checks](docs/TRANSLATIONS.md).
 
@@ -27,7 +29,7 @@ The sun is toxic, if you stay under the sun for too long you will gain radiation
 
 New sunlight exposure and sunlight-related hazmat wear occur **only in the Overworld**. The Nether and End do not cause solar radiation, even during Overworld daytime. Existing contamination travels with the player: its symptoms, radiation bar, screen haze, and normal recovery continue in other dimensions.
 
-Shelter still requires three shielding blocks above the player. Ordinary air, cave air, and void air provide no shielding; leaves and ordinary glass remain transparent to radiation, while tinted glass counts as cover. The scan stops before Y=320, the vanilla Overworld's exclusive build ceiling in 26.3 (highest block Y=319).
+Shelter still requires three shielding blocks above the player. Ordinary air, cave air, and void air provide no shielding; leaves and ordinary glass remain transparent to radiation, while tinted glass counts as cover. The scan stops before Y=320, the vanilla Overworld's exclusive build ceiling in 26.4 (highest block Y=319).
 
 Death clears radiation levels, radiation symptoms, exposure state, the radiation bar, and the screen haze. Dead players do not accumulate radiation while on the death screen. Respawning starts clean; sunlight can cause fresh exposure afterward.
 
@@ -98,25 +100,26 @@ Custom advancements will guide players through the new mechanics as well as offe
 ![Custom advancements](/assets/screenshots/04-custom-advancements.png)
 
 ## Notes
-- This checkout contains **Solar Radiation 2.0.1**, targeting **Minecraft Java Edition 26.3**. Use the matching datapack and resource pack together.
+- This checkout contains **Solar Radiation 2.0.2**, targeting **Minecraft Java Edition 26.4**. Use the matching datapack and resource pack together.
 - Solar Radiation comes with a companion resource pack; find it [here](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/releases)
 - Each player has an independent radiation bar; there is no datapack-imposed player limit.
 
-This version uses native brewing recipes, data pack format 121.0, and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3). Radiation thresholds are unchanged. UUID-based radiation bars replace the old four-player limit. Reloading automatically removes the four legacy bars.
+This version uses native brewing recipes, data pack format 129.0, and resource pack format 104.0; see the [official 26.4 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4). Radiation thresholds are unchanged. UUID-based radiation bars replace the old four-player limit. Reloading automatically removes the four legacy bars.
+
 
 ## Developer validation (optional)
-With Python 3 and a Java 25 JDK installed, download the official Java 26.3 server JAR and run:
+With Python 3 and a Java 25 JDK installed, download the official Java 26.4 server JAR and run:
 
 ```text
 python scripts/validate.py --server-jar /path/to/server.jar
 ```
 
-The script checks JSON, function references, and internal resource-pack references, then runs Minecraft's GameTest server in a new temporary directory. It loads the complete datapack and checks installation, day/night detection, generated items, armor durability and breakage, and curing detection. A visual-effects test checks every stage boundary, rising and falling radiation, repeated updates, cure and milk cleanup, state resynchronization, and preservation of unrelated post effects. A native player death/respawn test verifies immediate cleanup, no radiation accumulation on the death screen, a clean respawn, and normal fresh exposure afterward. A multiplayer bar test connects twelve players with independent values and a thirteenth newcomer, then checks ownership, legacy-bar migration, reload, reconnect, death/respawn, and online/offline cleanup. A hazmat integration test crafts all four pieces, compares them with loot-table output, and checks full-suit protection, missing pieces, renamed substitutes, durability wear and breakage, and advancement recognition. Actual brewing stands run all four brewing steps with three bottles, checking ingredient consumption and rejecting skipped steps, raw copper, and renamed substitutes. The powder test uses the loaded crafting recipe and checks that its effect signature survives crafting, ordinary paper and custom-data-only copies fail, and the internal effect tooltip is hidden. A small Java test launcher also exercises drinking the intermediate, drinking the cure, and applying the splash cure to a player and a contaminated mob. Brewing fuel is accelerated only in the test world. Logs and the test world stay in that temporary directory.
+The script checks JSON, function and advancement references, and internal resource-pack references, then runs Minecraft's GameTest server in a new temporary directory. It loads the complete datapack and checks installation, day/night detection, generated items, armor durability and breakage, and curing detection. A visual-effects test checks every stage boundary, rising and falling radiation, repeated updates, cure and milk cleanup, state resynchronization, and preservation of unrelated post effects. A native player death/respawn test verifies immediate cleanup, no radiation accumulation on the death screen, a clean respawn, and normal fresh exposure afterward. A multiplayer bar test connects twelve players with independent values and a thirteenth newcomer, then checks ownership, legacy-bar migration, reload, reconnect, death/respawn, and online/offline cleanup. A hazmat integration test crafts all four pieces, compares them with loot-table output, and checks full-suit protection, missing pieces, renamed substitutes, durability wear and breakage, and advancement recognition. Actual brewing stands run all four brewing steps with three bottles, checking ingredient consumption and rejecting skipped steps, raw copper, and renamed substitutes. The powder test uses the loaded crafting recipe and checks that its effect signature survives crafting, ordinary paper and custom-data-only copies fail, and the internal effect tooltip is hidden. A small Java test launcher also exercises drinking the intermediate, drinking the cure, and applying the splash cure to a player and a contaminated mob. A totem test checks that a clean use can be followed by an irradiated use that awards `Survive the Sun`. Brewing fuel is accelerated only in the test world. Logs and the test world stay in that temporary directory.
 
 The merchant trade test checks the native trade pools, preserves vanilla offers, verifies all three prices and payment consumption, and compares purchased items with their loot-table equivalents so brewing and curing components stay intact.
 
 Exposure tests cover all three air variants, roof thickness, glass/leaves/tinted glass, negative heights, and the build ceiling. A dimension test moves a real server player through the Nether, End, and Overworld to check that only Overworld daylight causes new solar exposure or armor wear, while existing contamination continues normally elsewhere.
 
-To also validate the post-effect format with Minecraft's client codec and compile the shaders offline, add `--client-jar /path/to/.minecraft/versions/26.3/26.3.jar`. This needs a complete launcher installation, including the adjacent version JSON and downloaded libraries. It opens no client window. Shader compilation and server tests do not verify the final appearance: check the haze in-game at different radiation levels, in bright and dark areas, and at your normal screen resolution.
+To also validate the post-effect format with Minecraft's client codec and compile the shaders offline, add `--client-jar /path/to/.minecraft/versions/26.4/26.4.jar`. This needs a complete launcher installation, including the adjacent version JSON and downloaded libraries. It opens no client window. Shader compilation and server tests do not verify the final appearance: check the haze in-game at different radiation levels, in bright and dark areas, and at your normal screen resolution.
 
 In-game checks still needed: join and reconnect with the companion resource pack enabled, inspect item and armor textures and book links, craft the hazmat suit and powder, test exposed versus sheltered radiation, drink and splash the finished cure, check the brewing advancements, and repeat `/reload` with multiple players and active brewing stands.

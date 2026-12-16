@@ -36,6 +36,9 @@ public class PotionGameTests {
     public static void main(String[] args) throws Exception {
         TestFunctionLoader.registerLoader(register -> {
             register.accept(
+                ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:totem_advancement")),
+                PotionGameTests::totemAdvancement);
+            register.accept(
                 ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:translations")),
                 PotionGameTests::translations);
             register.accept(
@@ -67,6 +70,42 @@ public class PotionGameTests {
                 PotionGameTests::radiationDimensions);
         });
         net.minecraft.gametest.Main.main(args);
+    }
+
+    private static void totemAdvancement(GameTestHelper test) {
+        var level = test.getLevel();
+        var server = level.getServer();
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "sr-totem-test");
+        var player = connectRadbarPlayer(test, profile);
+        player.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+        player.setGameMode(GameType.SURVIVAL);
+        var award = server.getAdvancements().get(Identifier.parse("sr:solar_radiation/cure/survive_the_sun"));
+        var trigger = server.getAdvancements().get(Identifier.parse("sr:solar_radiation/survive_the_sun_check"));
+        var radiation = level.getScoreboard().getOrCreatePlayerScore(player, level.getScoreboard().getObjective("sr_rad_levels"));
+        try {
+            // Actual lethal damage consumes a totem and fires the used_totem trigger.
+            // A clean use must revoke the hidden criterion so a later irradiated use can award it.
+            for (int dose : new int[]{0, 90}) {
+                radiation.set(dose);
+                player.removeAllEffects();
+                player.setAbsorptionAmount(0);
+                player.setHealth(1);
+                player.setInvulnerableTime(0);
+                player.damageCooldownTime = 0;
+                player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                test.assertTrue(player.hurtServer(level, player.damageSources().magic(), 50), "Native lethal damage is accepted");
+                test.assertTrue(player.isAlive() && player.getHealth() > 0, "A real totem saves the player");
+                test.assertTrue(player.getOffhandItem().isEmpty(), "Native totem use consumes one item");
+                test.assertTrue(player.getAdvancements().getOrStartProgress(award).isDone() == (dose > 0),
+                    "Survive the Sun is awarded only while contaminated");
+                test.assertTrue(player.getAdvancements().getOrStartProgress(trigger).isDone() == (dose > 0),
+                    "A clean totem use resets the hidden trigger for a later irradiated use");
+            }
+            System.out.println("SR_TOTEM_ADVANCEMENT_CLEAN_THEN_IRRADIATED_PASS");
+            test.succeed();
+        } finally {
+            server.getPlayerList().remove(player);
+        }
     }
 
     private static java.util.Map<String, String> readLanguage(String locale) throws java.io.IOException {
@@ -872,8 +911,15 @@ public class PotionGameTests {
         ItemStack splash = stand.getItem(0).copy();
         test.assertTrue(drinkable.is(Items.POTION), "Missing brewed drinkable cure");
         test.assertTrue(splash.is(Items.SPLASH_POTION), "Missing brewed splash cure");
-        ServerPlayer player = test.makeMockServerPlayerInLevel();
+        // Mock players share a scoreboard name; use an isolated real player so parallel
+        // visual/armor tests cannot overwrite this test's radiation measurements.
+        ServerPlayer player = connectRadbarPlayer(test,
+            new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "sr-potion-test"));
         player.setGameMode(GameType.SURVIVAL);
+        player.setPos(12.5, 100, 12.5);
+        for (int y = 102; y <= 104; y++) {
+            level.setBlockAndUpdate(new BlockPos(12, y, 12), Blocks.STONE.defaultBlockState());
+        }
         // Settle the initial advancement rewards before measuring treatment.
         server.getCommands().performPrefixedCommand(
             server.createCommandSourceStack().withEntity(player).withLevel(level),
@@ -921,6 +967,7 @@ public class PotionGameTests {
                             server.createCommandSourceStack().withLevel(level),
                             "function sr:scripts/rad_decont/rad_decont_main");
                         test.assertFalse(pig.entityTags().contains("sr_is_radiated"), "Splashing must cure contaminated mobs");
+                        server.getPlayerList().remove(player);
                         test.succeed();
                     });
                 });

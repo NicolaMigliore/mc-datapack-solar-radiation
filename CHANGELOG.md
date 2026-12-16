@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2 — 2026-12-16
+
+- Updated pack formats to data 129.0 and resources 104.0.
+- Updated all six radiation post effects to the renamed built-in `screentriangle` vertex shader.
+- Retargeted server/client validation and test ZIP filenames to Minecraft 26.4.
+- Fixed the totem advancement reward's obsolete path and added native clean/contaminated totem-use coverage.
+- Updated shader validation for shared GLSL includes and isolated potion-test player state.
+- Released Minecraft 26.4 support as 2.0.2; the previous 2.0.1 release remains available for 26.3.
+
 ## 2.0.1 — 2026-12-16
 
 - Added client-language translations for item names and lore, advancements, guidebook pages, radiation bars, and pack messages.
