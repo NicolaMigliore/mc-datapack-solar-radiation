@@ -1,2 +1,4 @@
 dist/*
 spyglass.json
+__pycache__/
+*.py[cod]
