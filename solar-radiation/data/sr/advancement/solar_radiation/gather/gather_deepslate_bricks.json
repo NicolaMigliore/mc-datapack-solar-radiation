@@ -1,23 +1,28 @@
 {
-    "display": {
-      "icon": {
-        "id": "minecraft:deepslate_bricks"
-      },
-      "title": "Deep crate",
-      "description": "Collect 5 stacks of deepslate bricks",
-      "frame": "task",
-      "show_toast": true,
-      "announce_to_chat": true,
-      "hidden": false
+  "display": {
+    "icon": {
+      "id": "minecraft:deepslate_bricks"
     },
-    "parent": "sr:solar_radiation/gather/gather_stone_bricks",
-    "criteria": {
-      "stone": {
-        "trigger": "impossible"
-      }
+    "title": {
+      "translate": "title.sr.gather_deepslate_bricks",
+      "fallback": "Deep crate"
     },
-    "rewards": {
-      "experience": 100
+    "description": {
+      "translate": "description.sr.gather_deepslate_bricks",
+      "fallback": "Collect 5 stacks of deepslate bricks"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "sr:solar_radiation/gather/gather_stone_bricks",
+  "criteria": {
+    "stone": {
+      "trigger": "impossible"
     }
+  },
+  "rewards": {
+    "experience": 100
   }
-  
+}

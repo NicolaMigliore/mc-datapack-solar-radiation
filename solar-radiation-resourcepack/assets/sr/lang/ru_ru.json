@@ -1,0 +1,159 @@
+{
+    "text.sr.initialized": "Solar Radiation Datapack инициализирован.\nДля перезапуска датапака, выполните команду \"/function sr:restart_datapack\"",
+    "text.sr.installed": "Solar Radiation Datapack установлен.",
+	"text.sr.reloading": "Solar Radiation Datapack перезагружен...",
+
+    "text.sr.radbar.1": "\u2622 Уровень Радиации \u2622 \u2191 Повышение",
+    "text.sr.radbar.2": "\u2622 Уровень Радиации \u2622",
+    "text.sr.radbar.3": "\u2622 Уровень Радиации \u2622 \u2193 Понижение",
+
+
+
+
+
+
+    "item.sr.hazmat_helmet.name": "Шлем Химзащиты",
+    "item.sr.hazmat_chestplate.name": "Нагрудник Химзащиты",
+    "item.sr.hazmat_leggings.name": "Поножи Химзащиты",
+    "item.sr.hazmat_boots.name": "Ботинки Химзащиты",
+
+    "item.sr.hazmat.lore.1": "Часть Химзащиты",
+    "item.sr.hazmat.lore.2": "В полностью собранном виде костюм защитит от радиации.",
+
+
+    
+    
+
+    "item.sr.decontamination_powder.name": "Обеззараживающий Порошок",
+    "item.sr.decontamination_powder.lore.1": "Сварите с зельем слабости.",
+    "item.sr.decontamination_powder.lore.2": "Стабилизируйте костной мукой.",
+	
+    "item.sr.decontamination_potion.name": "Зелье Обеззараживания",
+    "item.sr.decontamination_potion.lore.1": "Убирает радиационное загрязнение.",
+    "item.sr.decontamination_potion.lore.2": "Чтобы имеющиеся симптомы прошли, требуется время.",
+
+    "item.sr.splash_decontamination_potion.name": "Взрывное Зелье Обеззараживания",
+    "item.sr.splash_decontamination_potion.lore.1": "Throw to clear radiation contamination.",
+    "item.sr.splash_decontamination_potion.lore.2": "Existing symptoms take time to fade.",
+
+    "item.sr.unstable_copper_solution.name": "Нестабильное Зелье Обеззараживания",
+    "item.sr.unstable_copper_solution.lore.1": "Добавит 30 радиации и вызывет тошноту.",
+    "item.sr.unstable_copper_solution.lore.2": "Добавьте костную муку при варке для стабилизации.",
+
+
+
+	"title.sr.root": "Solar Radiation",
+	"description.sr.root": "Выживайте в суровой радиоактивной пустоши",
+
+    "title.sr.suit_up": "Надевай костюм!",
+	"description.sr.suit_up": "Одевайся так, чтобы произвести впечатление... и выжить",
+	
+    "title.sr.take_over": "В укрытие!",
+	"description.sr.take_over": "Держите над головой блоки",
+	
+    "title.sr.doctor_will_see_you": "Врач готов вас принять",
+	"description.sr.doctor_will_see_you": "Излечитесь от всего радиационного облучения с помощью Зелья Обеззараживания",
+
+    "title.sr.got_rads": "Нахватал радиации?",
+	"description.sr.got_rads": "Используйте ведро молока, чтобы уменьшить радиационное отравление",
+
+    "title.sr.powder_my_nose": "Позвольте мне только припудрить носик",
+	"description.sr.powder_my_nose": "Скрафти Порошок для Обеззараживания",
+
+    "title.sr.rad_remover": "Удаление радиации",
+	"description.sr.rad_remover": "Стабилизировать зелье Обеззараживания",
+
+    "title.sr.survive_the_Sun": "Пережить Солнце",
+	"description.sr.survive_the_Sun": "Используйте Тотем Бессмертия, чтобы пережить радиацию",
+
+    "title.sr.unstable_decontamination": "Обращаться Осторожно",
+	"description.sr.unstable_decontamination": "Приготовьте нестабильное зелье Обеззараживания",
+
+    "title.sr.radiation_rookie": "Новичок Пустоши",
+	"description.sr.radiation_rookie": "Продержись 5 дней в радиоактивной Пустоши",
+
+	"title.sr.scavenger": "Исключительный собиратель",
+	"description.sr.scavenger": "Продержитесь 20 дней в радиоактивной Пустоши",
+
+    "title.sr.radiation_tamer": "Укротитель радиации",
+	"description.sr.radiation_tamer": "Продержитесь 50 дней в радиоактивной Пустоши",
+	
+    "title.sr.wasteland_conqueror": "Завоеватель",
+	"description.sr.wasteland_conqueror": "Продержитесь 100 дней в радиоактивной Пустоши",
+	
+    "title.sr.gather_cobblestone": "Укладчик камней",
+	"description.sr.gather_cobblestone": "Соберите 10 стаков булыжника",
+	
+    "title.sr.gather_deepslate_bricks": "Глубокий ящик",
+	"description.sr.gather_deepslate_bricks": "Соберите 5 стаков кирпичей из Глубинного Сланца",
+	
+    "title.sr.gather_logs": "Пора готовиться",
+	"description.sr.gather_logs": "Собери стак брёвен",
+	
+    "title.sr.gather_golden_apple": "Готовый ко всему",
+	"description.sr.gather_golden_apple": "Соберите 10 золотых яблок",
+	
+    "title.sr.gather_stone_bricks": "Ещё один кирпич в стене",
+	"description.sr.gather_stone_bricks": "Соберите 5 стаков Каменных Кирпичей",
+	
+    "title.sr.gather_wheat": "Собирай своё",
+	"description.sr.gather_wheat": "Соберите стопку блоков сена",
+	
+    "title.sr.start_outfit": "Начало образа",
+	"description.sr.start_outfit": "Запустите новый модный тренд",
+
+
+
+
+
+
+    "books.decont_for_dummies.1": "ОбеззараживаниЕ\nдля Чайников\n\n",
+    "books.decont_for_dummies.2": "Руководство для выживших: \nкак приготовить лекарство за четыре шага. \n\nАвтор Elfamir",
+    "books.decont_for_dummies.3": "СОДЕРЖАНИЕ\n\n",
+    "books.decont_for_dummies.4": "Ингредиенты",
+    "books.decont_for_dummies.5": "Крафт порошка",
+    "books.decont_for_dummies.6": "1. Слабость",
+    "books.decont_for_dummies.7": "2. Нестабильное зелье",
+    "books.decont_for_dummies.8": "Не Пейте это!",
+    "books.decont_for_dummies.9": "3. Стабилизация",
+    "books.decont_for_dummies.10": "4. Взрывное зелье",
+    "books.decont_for_dummies.11": "Использование средства",
+    "books.decont_for_dummies.12": "Обеспечение безопасности",
+    "books.decont_for_dummies.13": "Краткий справочник",
+    "books.decont_for_dummies.14": "Ингредиенты\n\n",
+    "books.decont_for_dummies.15": "Для одной порции:\n\n1 Маринованный паучий глаз\n1 Сырая медь\n1 Паучий глаз1 Костная мука\nТопливо: огненный порошок\nДополнительно: порох.",
+    "books.decont_for_dummies.16": "Крафт порошка\n\n",
+    "books.decont_for_dummies.17": "Сырая медь\n+ Паучий глаз\n= Порошок\nдля обеззараживания\n\nСоедините их в\nверстаке.\n\nОдного порошка хватит\nна обработку до трёх бутыльков.",
+    "books.decont_for_dummies.18": "1. Слабость\n\n",
+    "books.decont_for_dummies.19": "Бутылка воды\n+ Маринованный паучий\nглаз\n= Зелье\nслабости",
+    "books.decont_for_dummies.20": "2. Нестабильный\n\n",
+    "books.decont_for_dummies.21": "Зелье слабости\n+ Порошок\nдля обеззараживания\n= Нестабильное\nзелье\nобеззараживания\n\nДобавьте порошок и\nдайте зелью настояться.\n\nЭто ещё не всё.",
+    "books.decont_for_dummies.22": "НЕ ПЕЙТЕ ЭТО!\n\n",
+    "books.decont_for_dummies.23": "Известно, что нестабильные зелья могут принести больше вреда, чем пользы. \n\n Ранее отмечались случаи сильной тошноты. \n\n\nПеред употреблением \nдобавьте костную муку.",
+    "books.decont_for_dummies.24": "3. Стабилизация\n\n",
+    "books.decont_for_dummies.25": "Нестабильное\nзелье\nобеззараживания\n+ Костная мука\n= Зелье\nдезактивации\n\nДобавьте костную муку\nи наблюдайте, как смесь пузырится.\n\nЗелёный цвет — значит готово!",
+    "books.decont_for_dummies.26": "4. Взрывное\n\n",
+    "books.decont_for_dummies.27": "Зелье\nобеззараживания\n+ Порох\n= Взрывное зелье\nобеззараживания\n\nДополнительно: добавьте\nпорох, чтобы получить\nметательное средство для исцеления.\n\nДля игроков и\nживотных.",
+    "books.decont_for_dummies.28": "Использование средства\n\n",
+    "books.decont_for_dummies.29": "Выпейте зелёное\nлекарство, чтобы\nизбавиться от радиации.\n\nПлесните лекарство\nпод ноги существу,\nчтобы вылечить его.\n\nСимптомы могут\nпроходить не сразу.",
+    "books.decont_for_dummies.30": "Обеспечение безопасности\n\n",
+    "books.decont_for_dummies.31": "Найдите укрытие перед\nначалом лечения. Солнечный свет\nможет снова вас\nзаразить.\n\nИсправный костюм химзащиты\nобеспечивает безопасность\nснаружи.\n\nНикогда не пейте\nНестабильное зелье.",
+    "books.decont_for_dummies.32": "Краткий справочник\n\n",
+    "books.decont_for_dummies.33": "Медь + глаз паука\n= Порошок\nВода + маринованный глаз паука\n= Зелье слабости\n\nЗелье слабости + порошок\n= Нестабильное зелье\n\nНестабильное зелье + костная мука\n= Зелье очищения\nЗелье очищения + порох\n= Взрывное зелье очищения",
+
+    "books.decont_for_dummies.lore.1": "Рецепты и информация для",
+    "books.decont_for_dummies.lore.2": "любых ваших потребностей в обеззараживании",
+
+
+    "books.intro_book.1": "Добро пожаловать в Пустош!",
+    "books.intro_book.2": "Вы оказываетесь в постапокалиптическом мире. Планета приблизилась к Солнцу, земная атмосфера истончилась, а вместе с ней ослабла и защита, которую она обеспечивала. Солнечное излучение стало радиоактивным и может привести к смерти.",
+    "books.intro_book.3": "- Как здесь выжить?",
+    "books.intro_book.4": "\nЧтобы выжить в этом новом мире, вам придётся как можно больше избегать солнца. Живите под землёй или в укрытиях, а на поверхность выходите только по ночам.\nЕсли же вам всё-таки нужно выйти днём, обязательно смастерите полноценный костюм химзащиты— он поможет вам выжить.",
+    "books.intro_book.5": "- Подсказки",
+    "books.intro_book.6": "\n1) Солнечное излучение способно проникать сквозь некоторые виды материи. Чтобы избежать облучения, всегда следите за тем, чтобы над вашей головой было как минимум 3 сплошных блока.\n\n2) Следите за уровнем радиации. Если он станет слишком высоким, у вас начнётся лучевая болезнь.",
+    "books.intro_book.7": "3) Чтобы избавиться от радиационного отравления, уйдите из-под солнца. Молоко также может помочь снизить уровень радиации.\n\n4) Наличие защитного костюма может стать решающим фактором между жизнью и мучительной гибелью, поэтому создание полного комплекта должно быть для вас первоочередной задачей.",
+    "books.intro_book.8": "5) Пещеры — неплохое укрытие, но со временем стоит обзавестись бункером или каким-то другим убежищем.\n\n6) Радиация может излучаться. Знаю, это поразительно!\nДержитесь подальше от других игроков, когда вы заражены.",
+    "books.intro_book.9": "7) Животные, по-видимому, невосприимчивы к прямому солнечному излучению. Однако в том, что касается вторичного излучения, ситуация для большинства животных может быть иной.",
+	
+    "books.intro_book.lore": "Введение и полезные советы"
+}

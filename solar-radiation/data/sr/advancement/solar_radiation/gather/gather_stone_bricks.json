@@ -1,23 +1,28 @@
 {
-    "display": {
-      "icon": {
-        "id": "minecraft:stone_bricks"
-      },
-      "title": "Just another block in the wall",
-      "description": "Collect 5 stacks of stone bricks",
-      "frame": "task",
-      "show_toast": true,
-      "announce_to_chat": true,
-      "hidden": false
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_bricks"
     },
-    "parent": "sr:solar_radiation/gather/gather_cobblestone",
-    "criteria": {
-      "impossible_trigger": {
-        "trigger": "impossible"
-      }
+    "title": {
+      "translate": "title.sr.gather_stone_bricks",
+      "fallback": "Just another block in the wall"
     },
-    "rewards": {
-      "experience": 70
+    "description": {
+      "translate": "description.sr.gather_stone_bricks",
+      "fallback": "Collect 5 stacks of stone bricks"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "sr:solar_radiation/gather/gather_cobblestone",
+  "criteria": {
+    "impossible_trigger": {
+      "trigger": "impossible"
     }
+  },
+  "rewards": {
+    "experience": 70
   }
-  
+}

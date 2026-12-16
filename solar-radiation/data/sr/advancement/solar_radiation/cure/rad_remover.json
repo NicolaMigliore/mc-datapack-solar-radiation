@@ -15,8 +15,14 @@
         }
       }
     },
-    "title": "Rad remover",
-    "description": "Stabilize a Potion of Decontamination"
+    "title": {
+      "translate": "title.sr.rad_remover",
+      "fallback": "Rad remover"
+    },
+    "description": {
+      "translate": "description.sr.rad_remover",
+      "fallback": "Stabilize a Potion of Decontamination"
+    }
   },
   "criteria": {
     "requirement": {

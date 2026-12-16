@@ -48,4 +48,4 @@ time set 12001
 
 # Install = true
 scoreboard players set $sr_installed sr_boolean 1
-tellraw @a [{"text":"Solar Radiation Datapack installed.","color":"yellow"}]
+tellraw @a [{"translate":"text.sr.installed","fallback":"Solar Radiation Datapack installed.","color":"yellow"}]

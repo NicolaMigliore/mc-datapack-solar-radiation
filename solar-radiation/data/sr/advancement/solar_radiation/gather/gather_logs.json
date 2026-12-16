@@ -15,13 +15,23 @@
       }
     }
   },
-  "requirements": [["inventory_item_changed"]],
+  "requirements": [
+    [
+      "inventory_item_changed"
+    ]
+  ],
   "display": {
     "icon": {
       "id": "minecraft:oak_log"
     },
-    "title": "Time to prep",
-    "description": "Collect a stack of logs",
+    "title": {
+      "translate": "title.sr.gather_logs",
+      "fallback": "Time to prep"
+    },
+    "description": {
+      "translate": "description.sr.gather_logs",
+      "fallback": "Collect a stack of logs"
+    },
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,

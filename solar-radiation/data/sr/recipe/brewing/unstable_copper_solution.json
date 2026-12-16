@@ -26,23 +26,26 @@
     "id": "minecraft:potion",
     "components": {
       "minecraft:custom_name": {
-        "text": "Unstable Decontamination Potion",
+        "translate": "item.sr.unstable_copper_solution.name",
         "italic": false,
-        "color": "#cd7f32"
+        "color": "#cd7f32",
+        "fallback": "Unstable Decontamination Potion"
       },
       "minecraft:custom_data": {
         "sr:unstable_copper_solution": true
       },
       "minecraft:lore": [
         {
-          "text": "Drinking adds 30 radiation and causes nausea.",
+          "translate": "item.sr.unstable_copper_solution.lore.1",
           "italic": false,
-          "color": "gray"
+          "color": "gray",
+          "fallback": "Drinking adds 30 radiation and causes nausea."
         },
         {
-          "text": "Brew with bone meal to stabilize.",
+          "translate": "item.sr.unstable_copper_solution.lore.2",
           "italic": false,
-          "color": "gray"
+          "color": "gray",
+          "fallback": "Brew with bone meal to stabilize."
         }
       ],
       "minecraft:potion_contents": {

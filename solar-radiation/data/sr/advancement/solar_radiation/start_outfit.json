@@ -6,8 +6,14 @@
         "minecraft:item_model": "sr:hazmat_helmet"
       }
     },
-    "title": "Start of an outfit",
-    "description": "Start a new fashion trend",
+    "title": {
+      "translate": "title.sr.start_outfit",
+      "fallback": "Start of an outfit"
+    },
+    "description": {
+      "translate": "description.sr.start_outfit",
+      "fallback": "Start a new fashion trend"
+    },
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,

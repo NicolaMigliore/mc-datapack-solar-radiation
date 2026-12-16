@@ -5,9 +5,9 @@ execute if score $sr_bar_exists sr_boolean matches 0 run function sr:scripts/rad
 $bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) players @s
 # Compare with the last displayed value before publishing the new one.
 $execute store result score $sr_previous_radiation sr_int run bossbar get sr:radiation/$(a)_$(b)_$(c)_$(d) value
-$execute if score @s sr_rad_levels > $sr_previous_radiation sr_int run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) name {"text":"\u2622 Radiation Levels \u2622 \u2191 Rising","color":"green"}
-$execute if score @s sr_rad_levels = $sr_previous_radiation sr_int run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) name {"text":"\u2622 Radiation Levels \u2622","color":"green"}
-$execute if score @s sr_rad_levels < $sr_previous_radiation sr_int run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) name {"text":"\u2622 Radiation Levels \u2622 \u2193 Recovering","color":"green"}
+$execute if score @s sr_rad_levels > $sr_previous_radiation sr_int run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) name {"translate":"text.sr.radbar.1","fallback":"☢ Radiation Levels ☢ ↑ Rising","color":"green"}
+$execute if score @s sr_rad_levels = $sr_previous_radiation sr_int run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) name {"translate":"text.sr.radbar.2","fallback":"☢ Radiation Levels ☢","color":"green"}
+$execute if score @s sr_rad_levels < $sr_previous_radiation sr_int run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) name {"translate":"text.sr.radbar.3","fallback":"☢ Radiation Levels ☢ ↓ Recovering","color":"green"}
 $execute store result bossbar sr:radiation/$(a)_$(b)_$(c)_$(d) value run scoreboard players get @s sr_rad_levels
 $execute if score @s sr_rad_levels matches 1.. unless entity @s[tag=sr_dead] run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) visible true
 $execute unless score @s sr_rad_levels matches 1.. run bossbar set sr:radiation/$(a)_$(b)_$(c)_$(d) visible false

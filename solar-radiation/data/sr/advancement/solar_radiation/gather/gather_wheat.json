@@ -3,8 +3,14 @@
     "icon": {
       "id": "minecraft:wheat"
     },
-    "title": "Get that grain",
-    "description": "Collect a stack of hay blocks",
+    "title": {
+      "translate": "title.sr.gather_wheat",
+      "fallback": "Get that grain"
+    },
+    "description": {
+      "translate": "description.sr.gather_wheat",
+      "fallback": "Collect a stack of hay blocks"
+    },
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
@@ -17,7 +23,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:hay_block"],
+            "items": [
+              "minecraft:hay_block"
+            ],
             "count": {
               "min": 64
             }
@@ -27,6 +35,6 @@
     }
   },
   "rewards": {
-      "experience": 50
+    "experience": 50
   }
 }

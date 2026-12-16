@@ -20,8 +20,9 @@
         "asset_id": "sr:hazmat_suit"
       },
       "minecraft:custom_name": {
-        "text": "Hazmat Leggings",
-        "color": "#ffd22c"
+        "translate": "item.sr.hazmat_leggings.name",
+        "color": "#ffd22c",
+        "fallback": "Hazmat Leggings"
       },
       "custom_data": {
         "sr:hazmat_leggings": 1
@@ -32,8 +33,14 @@
         ]
       },
       "lore": [
-        "Part of the hazmat suit set.",
-        "If complete, the suit will protect from radiation."
+        {
+          "translate": "item.sr.hazmat.lore.1",
+          "fallback": "Part of the hazmat suit set."
+        },
+        {
+          "translate": "item.sr.hazmat.lore.2",
+          "fallback": "If complete, the suit will protect from radiation."
+        }
       ]
     },
     "count": 1

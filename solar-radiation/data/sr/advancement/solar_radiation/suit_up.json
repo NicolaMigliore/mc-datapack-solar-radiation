@@ -6,8 +6,14 @@
         "minecraft:item_model": "sr:hazmat_helmet"
       }
     },
-    "title": "Suit up!",
-    "description": "Dress to impress... and survive",
+    "title": {
+      "translate": "title.sr.suit_up",
+      "fallback": "Suit up!"
+    },
+    "description": {
+      "translate": "description.sr.suit_up",
+      "fallback": "Dress to impress... and survive"
+    },
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,

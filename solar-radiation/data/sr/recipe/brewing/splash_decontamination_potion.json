@@ -23,23 +23,26 @@
     "id": "minecraft:splash_potion",
     "components": {
       "minecraft:custom_name": {
-        "text": "Splash Potion of Decontamination",
+        "translate": "item.sr.splash_decontamination_potion.name",
         "italic": false,
-        "color": "aqua"
+        "color": "aqua",
+        "fallback": "Splash Potion of Decontamination"
       },
       "minecraft:custom_data": {
         "sr:decontamination_potion": true
       },
       "minecraft:lore": [
         {
-          "text": "Throw to clear radiation contamination.",
+          "translate": "item.sr.splash_decontamination_potion.lore.1",
           "italic": false,
-          "color": "gray"
+          "color": "gray",
+          "fallback": "Throw to clear radiation contamination."
         },
         {
-          "text": "Existing symptoms take time to fade.",
+          "translate": "item.sr.splash_decontamination_potion.lore.2",
           "italic": false,
-          "color": "gray"
+          "color": "gray",
+          "fallback": "Existing symptoms take time to fade."
         }
       ],
       "minecraft:potion_contents": {

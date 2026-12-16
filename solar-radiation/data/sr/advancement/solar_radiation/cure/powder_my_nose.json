@@ -45,8 +45,14 @@
         }
       }
     },
-    "title": "Let me just powder my nose",
-    "description": "Craft Decontamination Powder"
+    "title": {
+      "translate": "title.sr.powder_my_nose",
+      "fallback": "Let me just powder my nose"
+    },
+    "description": {
+      "translate": "description.sr.powder_my_nose",
+      "fallback": "Craft Decontamination Powder"
+    }
   },
   "criteria": {
     "requirement": {

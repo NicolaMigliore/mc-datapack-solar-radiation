@@ -6,6 +6,7 @@ Uses Mojang's GameTest entry point; does not start a public multiplayer server.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -20,6 +21,66 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def pack_fingerprint():
+    digest = hashlib.sha256()
+    for folder in ("solar-radiation", "solar-radiation-resourcepack"):
+        for path in sorted((ROOT / folder).rglob("*")):
+            if path.is_file():
+                digest.update(path.relative_to(ROOT).as_posix().encode())
+                digest.update(b"\0")
+                digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def validate_translations():
+    languages = ROOT / "solar-radiation-resourcepack/assets/sr/lang"
+    english = json.loads((languages / "en_us.json").read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    for path in languages.glob("*.json"):
+        entries = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+        if not all(isinstance(value, str) for value in entries.values()):
+            raise ValueError(f"Non-string translation in {path}")
+        if set(entries) - set(english):
+            raise ValueError(f"Keys absent from English in {path}: {sorted(set(entries) - set(english))}")
+
+    references = set()
+
+    def component(value, path):
+        if isinstance(value, dict):
+            if "translate" in value:
+                key = value["translate"]
+                if key not in english:
+                    raise ValueError(f"Missing English translation {key} in {path}")
+                if value.get("fallback") != english[key]:
+                    raise ValueError(f"Missing or outdated English fallback for {key} in {path}")
+                references.add(key)
+            for entry in value.values():
+                component(entry, path)
+        elif isinstance(value, list):
+            for entry in value:
+                component(entry, path)
+
+    for path in (ROOT / "solar-radiation").rglob("*"):
+        if path.suffix == ".json":
+            component(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys), path)
+        elif path.suffix == ".mcfunction":
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.lstrip().startswith("#") or '"translate"' not in line:
+                    continue
+                # Tellraw uses an array; bossbar names use an object, after any state predicates.
+                start = line.index("[") if "tellraw " in line else line.index("{")
+                component(json.loads(line[start:]), path)
+    print(f"Validated {len(references)} translation keys and English fallbacks; partial locales are allowed.")
 
 
 def write_json(path, value):
@@ -78,6 +139,7 @@ def validate_files():
         if not (assets / "post_effect" / (effect.split(":")[1] + ".json")).is_file():
             raise ValueError(f"Missing post effect {effect}")
     print(f"Parsed {count} JSON/metadata files; function references resolved.")
+    validate_translations()
 
 
 def create_tests(packs):
@@ -86,6 +148,10 @@ def create_tests(packs):
         "description": "Solar Radiation integration tests",
         "min_format": [121, 0], "max_format": [121, 0]}})
     data = pack / "data/sr_validation"
+    write_json(data / "test_instance/translations.json", {
+        "type": "minecraft:function", "environment": "sr_validation:smoke",
+        "function": "sr_validation:translations", "max_ticks": 60,
+        "setup_ticks": 120, "structure": "minecraft:empty"})
     write_json(data / "test_environment/smoke.json", {
         "type": "minecraft:function", "setup": "sr_validation:setup"})
     write_json(data / "test_instance/smoke.json", {
@@ -244,6 +310,7 @@ def main():
         if "26.3" not in jar.read("META-INF/versions.list").decode():
             raise ValueError("The smoke tests require the Minecraft 26.3 server")
     validate_files()
+    tested_fingerprint = pack_fingerprint()
     # The GameTest runner replaces its universe path. Always give it a fresh
     # child of this newly created directory, never a user-supplied world path.
     work = Path(tempfile.mkdtemp(prefix="solar-radiation-test-"))
@@ -265,7 +332,8 @@ def main():
                 classpath.append(str(target))
     launcher = work / "PotionGameTests.java"
     shutil.copyfile(ROOT / "tests/PotionGameTests.java", launcher)
-    command = ["java", "-Xmx1G", "--class-path", os.pathsep.join(classpath), str(launcher),
+    command = ["java", "-Xmx1G", "-Dsr.validation.lang=" + str(ROOT / "solar-radiation-resourcepack/assets/sr/lang"),
+               "--class-path", os.pathsep.join(classpath), str(launcher),
                "--packs", str(packs), "--universe", str(work / "world"),
                "--tests", "sr_validation:*", "--report", str(work / "report.xml")]
     with (work / "output.log").open("w", encoding="utf-8") as output:
@@ -281,7 +349,7 @@ def main():
                 "sr_validation:hazmat_equipment", "sr_validation:radiation_visuals",
                 "sr_validation:radiation_death", "sr_validation:multiplayer_radbar",
                 "sr_validation:decontamination_trades", "sr_validation:exposure",
-                "sr_validation:radiation_dimensions"}
+                "sr_validation:radiation_dimensions", "sr_validation:translations"}
     tests_passed = (len(cases) == len(expected) and {case.get("name") for case in cases} == expected
                     and all(case.find("failure") is None and case.find("error") is None for case in cases))
     if result.returncode or problems or "SR_VALIDATION_COMPLETE" not in log or not tests_passed:
@@ -290,6 +358,13 @@ def main():
     print("Minecraft 26.3 loaded the datapack without errors; all smoke checks passed.")
     if args.client_jar:
         validate_client_shaders(args.client_jar.resolve(), work)
+    if pack_fingerprint() != tested_fingerprint:
+        raise SystemExit("Pack files changed during validation; rerun before building.")
+    write_json(work / "validation.json", {
+        "passed": True, "minecraft": "26.3", "pack_sha256": tested_fingerprint,
+        "tests_passed": len(cases), "client_codecs_and_shaders": bool(args.client_jar),
+        "server_log": str(work / "output.log"), "report": str(report),
+        "client_visuals": "Require an in-game check; headless validation does not render the UI."})
 
 
 def validate_client_shaders(client, work):

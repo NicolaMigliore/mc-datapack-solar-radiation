@@ -17,157 +17,170 @@
                   "pages": [
                     [
                       {
-                        "text": "Decontamination\nfor Dummies\n\n",
+                        "translate": "books.decont_for_dummies.1",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "Decontamination\nfor Dummies\n\n"
                       },
                       {
-                        "text": "A survivor's guide\nto brewing the cure in four steps.\n\nBy Elfamir",
+                        "translate": "books.decont_for_dummies.2",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "A survivor's guide\nto brewing the cure in four steps.\n\nBy Elfamir"
                       }
                     ],
                     [
                       {
-                        "text": "CONTENTS\n\n",
+                        "translate": "books.decont_for_dummies.3",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "CONTENTS\n\n"
                       },
                       {
-                        "text": "Supplies",
+                        "translate": "books.decont_for_dummies.4",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 3
-                        }
+                        },
+                        "fallback": "Supplies"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "Crafting powder",
+                        "translate": "books.decont_for_dummies.5",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 4
-                        }
+                        },
+                        "fallback": "Crafting powder"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "1. Weakness",
+                        "translate": "books.decont_for_dummies.6",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 5
-                        }
+                        },
+                        "fallback": "1. Weakness"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "2. Unstable potion",
+                        "translate": "books.decont_for_dummies.7",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 6
-                        }
+                        },
+                        "fallback": "2. Unstable potion"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "Do not drink!",
+                        "translate": "books.decont_for_dummies.8",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 7
-                        }
+                        },
+                        "fallback": "Do not drink!"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "3. Stabilization",
+                        "translate": "books.decont_for_dummies.9",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 8
-                        }
+                        },
+                        "fallback": "3. Stabilization"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "4. Splash potion",
+                        "translate": "books.decont_for_dummies.10",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 9
-                        }
+                        },
+                        "fallback": "4. Splash potion"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "Using the cure",
+                        "translate": "books.decont_for_dummies.11",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 10
-                        }
+                        },
+                        "fallback": "Using the cure"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "Staying safe",
+                        "translate": "books.decont_for_dummies.12",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 11
-                        }
+                        },
+                        "fallback": "Staying safe"
                       },
                       {
                         "text": "\n",
                         "bold": false
                       },
                       {
-                        "text": "Quick reference",
+                        "translate": "books.decont_for_dummies.13",
                         "bold": false,
                         "underlined": true,
                         "color": "dark_gray",
                         "click_event": {
                           "action": "change_page",
                           "page": 12
-                        }
+                        },
+                        "fallback": "Quick reference"
                       },
                       {
                         "text": "\n",
@@ -176,122 +189,142 @@
                     ],
                     [
                       {
-                        "text": "Supplies\n\n",
+                        "translate": "books.decont_for_dummies.14",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "Supplies\n\n"
                       },
                       {
-                        "text": "For one batch:\n\n1 fermented eye\n1 raw copper\n1 spider eye\n1 bone meal\n\nFuel: blaze powder\nOptional: gunpowder.",
+                        "translate": "books.decont_for_dummies.15",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "For one batch:\n\n1 fermented eye\n1 raw copper\n1 spider eye\n1 bone meal\n\nFuel: blaze powder\nOptional: gunpowder."
                       }
                     ],
                     [
                       {
-                        "text": "Crafting powder\n\n",
+                        "translate": "books.decont_for_dummies.16",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "Crafting powder\n\n"
                       },
                       {
-                        "text": "Raw Copper\n+ Spider Eye\n= Decontamination\nPowder\n\nCombine them in a\ncrafting grid.\n\nOne powder treats\nup to three bottles.",
+                        "translate": "books.decont_for_dummies.17",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Raw Copper\n+ Spider Eye\n= Decontamination\nPowder\n\nCombine them in a\ncrafting grid.\n\nOne powder treats\nup to three bottles."
                       }
                     ],
                     [
                       {
-                        "text": "1. Weakness\n\n",
+                        "translate": "books.decont_for_dummies.18",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "1. Weakness\n\n"
                       },
                       {
-                        "text": "Water Bottle\n+ Fermented Spider\nEye\n= Potion of\nWeakness",
+                        "translate": "books.decont_for_dummies.19",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Water Bottle\n+ Fermented Spider\nEye\n= Potion of\nWeakness"
                       }
                     ],
                     [
                       {
-                        "text": "2. Unstable\n\n",
+                        "translate": "books.decont_for_dummies.20",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "2. Unstable\n\n"
                       },
                       {
-                        "text": "Potion of Weakness\n+ Decontamination\nPowder\n= Unstable\nDecontamination\nPotion\n\nAdd the powder and\nlet it brew.\n\nYou are not done yet.",
+                        "translate": "books.decont_for_dummies.21",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Potion of Weakness\n+ Decontamination\nPowder\n= Unstable\nDecontamination\nPotion\n\nAdd the powder and\nlet it brew.\n\nYou are not done yet."
                       }
                     ],
                     [
                       {
-                        "text": "DO NOT DRINK!\n\n",
+                        "translate": "books.decont_for_dummies.22",
                         "bold": true,
-                        "color": "dark_red"
+                        "color": "dark_red",
+                        "fallback": "DO NOT DRINK!\n\n"
                       },
                       {
-                        "text": "Unstable potions are known to cause more harm than good.\n\n Severe nausea has been reported in the past.\n\n\nAdd bone meal\nbefore drinking.",
+                        "translate": "books.decont_for_dummies.23",
                         "bold": false,
-                        "color": "dark_red"
+                        "color": "dark_red",
+                        "fallback": "Unstable potions are known to cause more harm than good.\n\n Severe nausea has been reported in the past.\n\n\nAdd bone meal\nbefore drinking."
                       }
                     ],
                     [
                       {
-                        "text": "3. Stabilize\n\n",
+                        "translate": "books.decont_for_dummies.24",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "3. Stabilization\n\n"
                       },
                       {
-                        "text": "Unstable\nDecontamination\nPotion\n+ Bone Meal\n= Potion of\nDecontamination\n\nAdd bone meal and\nwatch it bubble.\n\nGreen means ready!",
+                        "translate": "books.decont_for_dummies.25",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Unstable\nDecontamination\nPotion\n+ Bone Meal\n= Potion of\nDecontamination\n\nAdd bone meal and\nwatch it bubble.\n\nGreen means ready!"
                       }
                     ],
                     [
                       {
-                        "text": "4. Splash\n\n",
+                        "translate": "books.decont_for_dummies.26",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "4. Splash\n\n"
                       },
                       {
-                        "text": "Potion of\nDecontamination\n+ Gunpowder\n= Splash Potion of\nDecontamination\n\nOptional: add\ngunpowder to make a\nthrowable cure.\n\nFor players and\nanimals.",
+                        "translate": "books.decont_for_dummies.27",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Potion of\nDecontamination\n+ Gunpowder\n= Splash Potion of\nDecontamination\n\nOptional: add\ngunpowder to make a\nthrowable cure.\n\nFor players and\nanimals."
                       }
                     ],
                     [
                       {
-                        "text": "Using the cure\n\n",
+                        "translate": "books.decont_for_dummies.28",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "Using the cure\n\n"
                       },
                       {
-                        "text": "Drink the green\ncure to clear your\nradiation.\n\nSplash the cure at\na creature's feet\nto treat it.\n\nSymptoms can take\ntime to fade.",
+                        "translate": "books.decont_for_dummies.29",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Drink the green\ncure to clear your\nradiation.\n\nSplash the cure at\na creature's feet\nto treat it.\n\nSymptoms can take\ntime to fade."
                       }
                     ],
                     [
                       {
-                        "text": "Staying safe\n\n",
+                        "translate": "books.decont_for_dummies.30",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "Staying safe\n\n"
                       },
                       {
-                        "text": "Find shelter before\ntreatment. Sunlight\ncan contaminate you\nagain.\n\nAn intact hazmat\nsuit protects you\noutside.\n\nNever drink the\nunstable potion.",
+                        "translate": "books.decont_for_dummies.31",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Find shelter before\ntreatment. Sunlight\ncan contaminate you\nagain.\n\nAn intact hazmat\nsuit protects you\noutside.\n\nNever drink the\nunstable potion."
                       }
                     ],
                     [
                       {
-                        "text": "Quick reference\n\n",
+                        "translate": "books.decont_for_dummies.32",
                         "bold": true,
-                        "color": "gold"
+                        "color": "gold",
+                        "fallback": "Quick reference\n\n"
                       },
                       {
-                        "text": "Copper + spider eye\n= Powder\nWater + fermented\neye = Weakness\n\nWeakness + powder\n= Unstable potion\n\nUnstable + bone meal\n= Decontamination\nCure + gunpowder\n= Splash cure",
+                        "translate": "books.decont_for_dummies.33",
                         "bold": false,
-                        "color": "dark_gray"
+                        "color": "dark_gray",
+                        "fallback": "Copper + spider eye\n= Powder\nWater + fermented\neye = Weakness\n\nWeakness + powder\n= Unstable potion\n\nUnstable + bone meal\n= Decontamination\nCure + gunpowder\n= Splash cure"
                       }
                     ]
                   ]
@@ -308,12 +341,14 @@
               "lore": [
                 [
                   {
-                    "text": "Recipes and information for"
+                    "translate": "books.decont_for_dummies.lore.1",
+                    "fallback": "Recipes and information for"
                   }
                 ],
                 [
                   {
-                    "text": "all your decontamination needs"
+                    "translate": "books.decont_for_dummies.lore.2",
+                    "fallback": "all your decontamination needs"
                   }
                 ]
               ],

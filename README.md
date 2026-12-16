@@ -3,6 +3,8 @@ Solar Radiation Datapack. Add a layer of challenge to minecraft survival, by mak
 
 **Version 2.0.0** for **Minecraft Java Edition 26.3**. Use version 2.0.0 of both the datapack and companion resource pack.
 
+Development now includes translation support from PR #2, with complete English keys and Russian translations in progress. Missing translations fall back to English. See [translation contribution notes and in-game checks](docs/TRANSLATIONS.md). The published 2.0.0 release assets remain unchanged; local test ZIPs are rebuilt with the same version during development.
+
 ![Solar Radiation Title](/assets/sr-title.png)
 
 ## Intro

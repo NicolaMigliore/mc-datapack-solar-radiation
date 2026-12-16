@@ -1,20 +1,25 @@
 {
-    "criteria": {
-      "requirement": {
-        "trigger": "impossible"
-      }
+  "criteria": {
+    "requirement": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:milk_bucket"
     },
-    "display": {
-      "icon": {
-        "id": "minecraft:milk_bucket"
-      },
-      "title": "Got rads?",
-      "description": "Use a bucket of milk to reduce radiation poisoning",
-      "frame": "task",
-      "show_toast": true,
-      "announce_to_chat": true,
-      "hidden": false
+    "title": {
+      "translate": "title.sr.got_rads",
+      "fallback": "Got rads?"
     },
-    "parent": "sr:solar_radiation/take_cover"
-  }
-  
+    "description": {
+      "translate": "description.sr.got_rads",
+      "fallback": "Use a bucket of milk to reduce radiation poisoning"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "sr:solar_radiation/take_cover"
+}

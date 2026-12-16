@@ -36,6 +36,9 @@ public class PotionGameTests {
     public static void main(String[] args) throws Exception {
         TestFunctionLoader.registerLoader(register -> {
             register.accept(
+                ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:translations")),
+                PotionGameTests::translations);
+            register.accept(
                 ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("sr_validation:potion_use")),
                 PotionGameTests::usePotions);
             register.accept(
@@ -64,6 +67,86 @@ public class PotionGameTests {
                 PotionGameTests::radiationDimensions);
         });
         net.minecraft.gametest.Main.main(args);
+    }
+
+    private static java.util.Map<String, String> readLanguage(String locale) throws java.io.IOException {
+        var path = java.nio.file.Path.of(System.getProperty("sr.validation.lang"), locale + ".json");
+        try (var reader = java.nio.file.Files.newBufferedReader(path)) {
+            var result = new java.util.HashMap<String, String>();
+            com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().entrySet()
+                .forEach(entry -> result.put(entry.getKey(), entry.getValue().getAsString()));
+            return result;
+        }
+    }
+
+    private static void translations(GameTestHelper test) {
+        var level = test.getLevel();
+        var server = level.getServer();
+        var source = server.createCommandSourceStack().withLevel(level);
+        var pos = new BlockPos(40, 100, 40);
+        level.setBlockAndUpdate(pos, Blocks.CHEST.defaultBlockState());
+        var samples = (Container) level.getBlockEntity(pos);
+        String[] loot = {"custom_armor/hazmat_helmet", "custom_armor/hazmat_chestplate",
+            "custom_armor/hazmat_leggings", "custom_armor/hazmat_boots", "decontamination_powder",
+            "unstable_copper_solution", "decont_drinkable", "decont_potion",
+            "books/intro_book", "books/decont_for_dummies"};
+        String[] keys = {"item.sr.hazmat_helmet.name", "item.sr.hazmat_chestplate.name",
+            "item.sr.hazmat_leggings.name", "item.sr.hazmat_boots.name", "item.sr.decontamination_powder.name",
+            "item.sr.unstable_copper_solution.name", "item.sr.decontamination_potion.name",
+            "item.sr.splash_decontamination_potion.name"};
+        for (int i = 0; i < loot.length; i++) {
+            server.getCommands().performPrefixedCommand(source,
+                "loot replace block 40 100 40 container." + i + " loot sr:" + loot[i]);
+        }
+        var original = net.minecraft.locale.Language.getInstance();
+        try {
+            var english = readLanguage("en_us");
+            for (int i = 0; i < keys.length; i++) {
+                var name = samples.getItem(i).getHoverName();
+                test.assertTrue(name.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents,
+                    "Generated " + loot[i] + " must retain a translatable name");
+                var contents = (net.minecraft.network.chat.contents.TranslatableContents) name.getContents();
+                test.assertTrue(contents.getKey().equals(keys[i]), "Correct item name key for " + loot[i]);
+                test.assertTrue(name.getString().equals(english.get(keys[i])), "English fallback without custom client resources");
+            }
+            var powderInput = CraftingInput.of(2, 1, List.of(new ItemStack(Items.RAW_COPPER), new ItemStack(Items.SPIDER_EYE)));
+            var powder = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, powderInput, level).orElseThrow().value().assemble(powderInput);
+            test.assertTrue(ItemStack.isSameItemSameComponents(powder, samples.getItem(4)), "Crafted and generated powder must stack");
+            // Opening books resolves their pages on the server. Translation must survive that step.
+            for (int i = 8; i < 10; i++) {
+                net.minecraft.world.item.component.WrittenBookContent.resolveForItem(samples.getItem(i),
+                    net.minecraft.network.chat.ResolutionContext.create(source), level.registryAccess());
+            }
+            for (var locale : List.of("en_us", "ru_ru")) {
+                var entries = new java.util.HashMap<>(english);
+                entries.putAll(readLanguage(locale));
+                net.minecraft.locale.Language.inject(new net.minecraft.locale.Language() {
+                    public String getOrDefault(String key, String fallback) { return entries.getOrDefault(key, original.getOrDefault(key, fallback)); }
+                    public boolean has(String key) { return entries.containsKey(key) || original.has(key); }
+                    public boolean isDefaultRightToLeft() { return false; }
+                    public net.minecraft.util.FormattedCharSequence getVisualOrder(net.minecraft.network.chat.FormattedText text) { return original.getVisualOrder(text); }
+                });
+                for (var key : english.keySet()) {
+                    test.assertTrue(Component.translatableWithFallback(key, english.get(key)).getString().equals(entries.get(key)),
+                        "Native component translation for " + locale + ": " + key);
+                }
+                for (int i = 0; i < keys.length; i++) {
+                    test.assertTrue(samples.getItem(i).getHoverName().getString().equals(entries.get(keys[i])), "Localized " + loot[i] + " in " + locale);
+                }
+                String[] bookKeys = {"books.intro_book.1", "books.decont_for_dummies.1"};
+                for (int i = 8; i < 10; i++) {
+                    var book = samples.getItem(i).get(DataComponents.WRITTEN_BOOK_CONTENT);
+                    test.assertTrue(book.getPages(false).getFirst().getString().contains(entries.get(bookKeys[i - 8])),
+                        "Resolved book retains client translation in " + locale);
+                }
+            }
+        } catch (java.io.IOException error) {
+            throw new RuntimeException(error);
+        } finally {
+            net.minecraft.locale.Language.inject(original);
+        }
+        System.out.println("SR_TRANSLATIONS_ENGLISH_RUSSIAN_FALLBACK_ITEMS_BOOKS_PASS");
+        test.succeed();
     }
 
     private static void decontaminationTrades(GameTestHelper test) {

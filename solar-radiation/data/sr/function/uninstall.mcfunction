@@ -27,7 +27,7 @@ scoreboard objectives remove sr_item_stacks
 scoreboard objectives remove sr_decont_kit_lvl
 scoreboard objectives remove sr_decont_has_powder
 
-tellraw @a [{"text":"Solar Radiation Datapack uninstalled.","color":"yellow"}]
+tellraw @a [{"translate":"text.sr.uninstall","fallback":"Solar Radiation Datapack uninstalled.","color":"yellow"}]
 
 # Stop loop
 schedule clear sr:main_loop
