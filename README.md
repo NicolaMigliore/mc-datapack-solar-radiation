@@ -1,9 +1,9 @@
 # mc-datapack-solar-radiation
 Solar Radiation Datapack. Add a layer of challenge to minecraft survival, by making the sun dangerous for the player.
 
-**Version 2.0.0** for **Minecraft Java Edition 26.3**. Use version 2.0.0 of both the datapack and companion resource pack.
+**Version 2.0.1** for **Minecraft Java Edition 26.3**. Use version 2.0.1 of both the datapack and companion resource pack.
 
-Development now includes translation support from PR #2, with complete English keys and Russian translations in progress. Missing translations fall back to English. See [translation contribution notes and in-game checks](docs/TRANSLATIONS.md). The published 2.0.0 release assets remain unchanged; local test ZIPs are rebuilt with the same version during development.
+Version 2.0.1 adds translation support from [PR #2](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/pull/2), with complete English keys and Russian translations in progress. Missing translations fall back to English. See the [changelog](CHANGELOG.md) and [translation contribution notes and in-game checks](docs/TRANSLATIONS.md).
 
 ![Solar Radiation Title](/assets/sr-title.png)
 
@@ -98,13 +98,13 @@ Custom advancements will guide players through the new mechanics as well as offe
 ![Custom advancements](/assets/screenshots/04-custom-advancements.png)
 
 ## Notes
-- This checkout contains **Solar Radiation 2.0.0**, targeting **Minecraft Java Edition 26.3**. Use the matching datapack and resource pack together; older releases are retained in `dist/`.
+- This checkout contains **Solar Radiation 2.0.1**, targeting **Minecraft Java Edition 26.3**. Use the matching datapack and resource pack together; older releases are retained in `dist/`.
 - Solar Radiation comes with a companion resource pack; find it [here](https://github.com/NicolaMigliore/mc-datapack-solar-radiation) or on the project's [GitHub page](https://github.com/NicolaMigliore/mc-datapack-solar-radiation)
 - Each player has an independent radiation bar; there is no datapack-imposed player limit.
 
 ## Installation for Minecraft Java 26.3
-1. Put `dist/solar-radiation_2.0.0_mc_26.3.zip` in your world's `datapacks` folder, replacing the previous Solar Radiation datapack.
-2. Put `dist/solar-radiation-resourcepack_2.0.0_mc_26.3.zip` in Minecraft's `resourcepacks` folder and enable it, replacing the previous resource pack.
+1. Put `dist/solar-radiation_2.0.1_mc_26.3.zip` in your world's `datapacks` folder, replacing the previous Solar Radiation datapack.
+2. Put `dist/solar-radiation-resourcepack_2.0.1_mc_26.3.zip` in Minecraft's `resourcepacks` folder and enable it, replacing the previous resource pack.
 3. Open the world in Minecraft Java 26.3. After updating trade definitions, exit and reopen the world or restart the server; `/reload` is sufficient for function changes but does not reload trade registries. When upgrading an existing world, make a backup first.
 
 This version uses native brewing recipes, data pack format 121.0, and resource pack format 97.1; see the [official 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3). Radiation thresholds are unchanged. UUID-based radiation bars replace the old four-player limit. Reloading automatically removes the four legacy bars.

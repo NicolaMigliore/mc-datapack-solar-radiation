@@ -1,6 +1,6 @@
 # Translation support for Minecraft 26.3
 
-The translation framework started in [PR #2](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/pull/2). Its contributor's commits and Russian translations are preserved. English is complete; Russian remains in progress. The stable published 2.0.0 release remains available separately from development test builds.
+The translation framework started in [PR #2](https://github.com/NicolaMigliore/mc-datapack-solar-radiation/pull/2). Its contributor's commits and Russian translations are preserved. English is complete; Russian remains in progress. The framework is included in version 2.0.1 for Minecraft 26.3. Russian wording can be completed in follow-up translation PRs.
 
 ## Continuing the Russian translation
 

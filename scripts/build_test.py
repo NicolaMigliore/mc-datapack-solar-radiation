@@ -17,6 +17,10 @@ def main():
         raise SystemExit("These pack files have not passed validation; rerun scripts/validate.py.")
     meta = json.loads((ROOT / "solar-radiation/pack.mcmeta").read_text(encoding="utf-8"))
     version = re.search(r"Solar Radiation (\d+\.\d+\.\d+)", meta["pack"]["description"])[1]
+    resource_meta = json.loads((ROOT / "solar-radiation-resourcepack/pack.mcmeta").read_text(encoding="utf-8"))
+    resource_version = re.search(r"Solar Radiation Resource Pack (\d+\.\d+\.\d+)", resource_meta["pack"]["description"])[1]
+    if resource_version != version:
+        raise SystemExit("Datapack and resource pack versions must match.")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     checksums = []
@@ -24,7 +28,7 @@ def main():
         target = dist / f"{folder}_{version}_mc_26.3.zip"
         entries = {path.relative_to(ROOT / folder).as_posix(): path.read_bytes()
                    for path in (ROOT / folder).rglob("*") if path.is_file()}
-        for name in ("README.md", "LICENSE", "docs/TRANSLATIONS.md"):
+        for name in ("README.md", "LICENSE", "CHANGELOG.md", "docs/TRANSLATIONS.md"):
             entries[name] = (ROOT / name).read_bytes()
         with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for name, content in sorted(entries.items()):
